@@ -1,0 +1,33 @@
+{
+  "baseDurationWeeks": {
+    "Easy": 4,
+    "Intermediate": 8,
+    "Hard": 16,
+    "Expert": 24
+  },
+  "domainMultipliers": {
+    "Web Development": 1.0,
+    "Mobile Development": 1.1,
+    "Artificial Intelligence": 1.3,
+    "Machine Learning": 1.3,
+    "E-Commerce": 1.0,
+    "FinTech": 1.25,
+    "Healthcare": 1.25,
+    "Education": 0.95,
+    "IoT": 1.35,
+    "Blockchain": 1.4,
+    "Data Engineering": 1.2,
+    "Cloud": 1.1,
+    "Cybersecurity": 1.3,
+    "Research": 1.2,
+    "Non-Technical": 0.8
+  },
+  "teamSizeModifiers": {
+    "1": 1.3,
+    "2": 1.1,
+    "3": 1.0,
+    "4": 0.9,
+    "5": 0.85,
+    "6+": 0.8
+  }
+}

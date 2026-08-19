@@ -1,0 +1,5 @@
+import { z } from 'zod';
+import { createProjectSchema, updateProjectSchema } from './project.schema';
+
+export type CreateProjectInput = z.infer<typeof createProjectSchema>;
+export type UpdateProjectInput = z.infer<typeof updateProjectSchema>;

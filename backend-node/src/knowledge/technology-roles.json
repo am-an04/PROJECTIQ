@@ -1,0 +1,18 @@
+{
+  "Technical": {
+    "Frontend Framework": ["react", "nextjs", "vue", "angular"],
+    "Backend API": ["node", "fastapi", "nestjs", "spring-boot"],
+    "Primary Database": ["postgresql", "mongodb"],
+    "Caching & Sessions": ["redis"],
+    "DevOps & Deployment": ["docker"]
+  },
+  "Non-Technical": {
+    "Project Methodology": ["agile-scrum", "design-thinking"],
+    "Collaboration Framework": ["agile-scrum"]
+  },
+  "Research": {
+    "Core Analysis Engine": ["fastapi"],
+    "Primary Database": ["postgresql"],
+    "Methodology": ["design-thinking"]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "Technical": [
+    {
+      "phaseIndex": 1,
+      "name": "Requirement Analysis & Domain Modeling",
+      "description": "Define functional boundaries, domain entities, and target user user stories."
+    },
+    {
+      "phaseIndex": 2,
+      "name": "Architecture & Schema Design",
+      "description": "Design REST/GraphQL API specifications, database ERD/collections, and auth strategy."
+    },
+    {
+      "phaseIndex": 3,
+      "name": "Core Backend API & Database Implementation",
+      "description": "Develop core services, CRUD controllers, authentication flow, and data persistence."
+    },
+    {
+      "phaseIndex": 4,
+      "name": "Frontend Application & UI Component Engineering",
+      "description": "Build interactive client interfaces, state management, and integrate backend APIs."
+    },
+    {
+      "phaseIndex": 5,
+      "name": "Integration, Security Audit & Quality Assurance",
+      "description": "Perform end-to-end testing, authorization security checks, and error edge-case validation."
+    },
+    {
+      "phaseIndex": 6,
+      "name": "Deployment, Monitoring & CI/CD Pipeline Setup",
+      "description": "Containerize application services, configure cloud hosting environment, and launch."
+    }
+  ],
+  "Non-Technical": [
+    {
+      "phaseIndex": 1,
+      "name": "Problem Identification & User Discovery",
+      "description": "Interview key stakeholders and document pain points."
+    },
+    {
+      "phaseIndex": 2,
+      "name": "Process Mapping & Operational Strategy",
+      "description": "Map workflows, resource allocations, and operational dependencies."
+    },
+    {
+      "phaseIndex": 3,
+      "name": "Solution Prototyping & Pilot Execution",
+      "description": "Execute pilot workflow tests and collect structured feedback."
+    },
+    {
+      "phaseIndex": 4,
+      "name": "Standardization & Full Rollout",
+      "description": "Formalize operational SOPs and onboard user base."
+    }
+  ],
+  "Research": [
+    {
+      "phaseIndex": 1,
+      "name": "Literature Review & Hypothesis Formulation",
+      "description": "Survey existing research baseline and define core hypothesis."
+    },
+    {
+      "phaseIndex": 2,
+      "name": "Data Collection & Preprocessing Pipeline",
+      "description": "Gather dataset records, perform data cleaning and validation."
+    },
+    {
+      "phaseIndex": 3,
+      "name": "Model Architecture & Experimental Trialing",
+      "description": "Construct experimental baseline models and evaluate performance metrics."
+    },
+    {
+      "phaseIndex": 4,
+      "name": "Results Synthesis & Peer Report Documentation",
+      "description": "Synthesize experimental findings and publish final analytical report."
+    }
+  ]
+}

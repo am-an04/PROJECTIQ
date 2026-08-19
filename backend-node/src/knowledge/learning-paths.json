@@ -1,0 +1,38 @@
+{
+  "react": [
+    "Learn React 18 Core Concepts (JSX, State, Hooks)",
+    "Master React Router v6 & Context API",
+    "Explore State Management (Zustand / Redux Toolkit)",
+    "Implement Performance Optimization (useMemo, useCallback)"
+  ],
+  "nextjs": [
+    "App Router & Server Components Fundamentals",
+    "Data Fetching Strategies (SSR, SSG, ISR)",
+    "API Routes & Server Actions",
+    "Deployment on Vercel or Docker"
+  ],
+  "node": [
+    "Node.js Event Loop & Asynchronous I/O",
+    "Express.js Routing, Middleware, and Error Handling",
+    "JWT Authentication & Password Hashing",
+    "Mongoose ORM & MongoDB Query Optimization"
+  ],
+  "fastapi": [
+    "Python Async/Await & Type Hints",
+    "FastAPI Request Validation with Pydantic",
+    "Dependency Injection System",
+    "Integration with Machine Learning Estimators (Scikit-Learn / PyTorch)"
+  ],
+  "postgresql": [
+    "SQL Data Definition & Manipulation Language",
+    "Relational Schema Normalization (3NF)",
+    "Indexing Strategies (B-Tree, GIN for JSONB)",
+    "Transaction Isolation Levels & ACID Integrity"
+  ],
+  "mongodb": [
+    "Document Data Modeling Patterns",
+    "Aggregation Pipeline Framework",
+    "Indexing Strategies & Compound Indexes",
+    "Replication & Sharding Fundamentals"
+  ]
+}

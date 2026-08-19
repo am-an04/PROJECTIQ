@@ -1,0 +1,75 @@
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import { env } from './config/env';
+import { requestLogger } from './middleware/logging.middleware';
+import { globalErrorHandler } from './middleware/error.middleware';
+import { apiLimiter } from './middleware/rateLimit.middleware';
+
+import { authRoutes } from './modules/authentication/auth.routes';
+import { userRoutes } from './modules/users/user.routes';
+import { projectRoutes } from './modules/project/project.routes';
+import { recommendationRoutes } from './modules/recommendation/recommendation.routes';
+import { planningRoutes } from './modules/planning/planning.routes';
+import { architectureRoutes } from './modules/architecture/architecture.routes';
+import { evaluationRoutes } from './modules/evaluation/evaluation.routes';
+import { analyticsRoutes } from './modules/analytics/analytics.routes';
+import { reportRoutes } from './modules/reports/report.routes';
+import { dashboardRoutes } from './modules/dashboard/dashboard.routes';
+import { feedbackRoutes } from './modules/feedback/feedback.routes';
+import { notificationRoutes } from './modules/notifications/notification.routes';
+import { analyzeRoutes } from './modules/analyze/analyze.routes';
+
+const app = express();
+
+// Global Middlewares
+app.use(helmet());
+app.use(cors({ origin: env.CORS_ORIGIN, credentials: true }));
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+app.use(requestLogger);
+app.use('/api', apiLimiter);
+
+// Health Check Routes
+app.get('/health', (_req, res) => {
+  res.status(200).json({
+    status: 'online',
+    service: 'ProjectIQ Node.js Gateway',
+    timestamp: new Date().toISOString()
+  });
+});
+
+app.get('/health/ready', (_req, res) => {
+  res.status(200).json({
+    ready: true,
+    environment: env.NODE_ENV
+  });
+});
+
+// Mount Canonical API v1 Routes
+app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/users', userRoutes);
+app.use('/api/v1/projects', projectRoutes);
+app.use('/api/v1/recommendations', recommendationRoutes);
+app.use('/api/v1/planning', planningRoutes);
+app.use('/api/v1/architecture', architectureRoutes);
+app.use('/api/v1/evaluation', evaluationRoutes);
+app.use('/api/v1/analytics', analyticsRoutes);
+app.use('/api/v1/reports', reportRoutes);
+app.use('/api/v1/dashboard', dashboardRoutes);
+app.use('/api/v1/feedback', feedbackRoutes);
+app.use('/api/v1/notifications', notificationRoutes);
+app.use('/api/v1/analyze', analyzeRoutes);
+
+// 404 Handler
+app.use((_req, res) => {
+  res.status(404).json({
+    success: false,
+    message: 'Requested API endpoint not found'
+  });
+});
+
+// Global Error Handler
+app.use(globalErrorHandler);
+
+export default app;

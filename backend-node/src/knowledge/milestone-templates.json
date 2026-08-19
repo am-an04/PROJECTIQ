@@ -1,0 +1,27 @@
+{
+  "Easy": [
+    { "title": "Milestone 1: Project Setup & Auth System", "dueWeek": 1 },
+    { "title": "Milestone 2: Primary Feature Set & UI", "dueWeek": 2 },
+    { "title": "Milestone 3: Final Testing & Deployment", "dueWeek": 4 }
+  ],
+  "Intermediate": [
+    { "title": "Milestone 1: Requirement Specification & DB Schema", "dueWeek": 2 },
+    { "title": "Milestone 2: Core REST APIs & Auth Integration", "dueWeek": 4 },
+    { "title": "Milestone 3: Interactive Dashboard UI & State Flow", "dueWeek": 6 },
+    { "title": "Milestone 4: Security Audit & Production Launch", "dueWeek": 8 }
+  ],
+  "Hard": [
+    { "title": "Milestone 1: Architecture RFC & Microservice Schema", "dueWeek": 3 },
+    { "title": "Milestone 2: Scalable Core Engine & ML Service Bridge", "dueWeek": 7 },
+    { "title": "Milestone 3: Enterprise Web Portal & Realtime Notifications", "dueWeek": 11 },
+    { "title": "Milestone 4: Performance Optimization & Load Testing", "dueWeek": 14 },
+    { "title": "Milestone 5: Production CI/CD & Multi-Region Launch", "dueWeek": 16 }
+  ],
+  "Expert": [
+    { "title": "Milestone 1: Multi-Tenant Architecture & Protocol Design", "dueWeek": 4 },
+    { "title": "Milestone 2: High Throughput Core Services & Storage Layer", "dueWeek": 10 },
+    { "title": "Milestone 3: AI Inference Integration & Security Sandbox", "dueWeek": 16 },
+    { "title": "Milestone 4: User Experience Platform & Analytics Engine", "dueWeek": 20 },
+    { "title": "Milestone 5: Enterprise Compliance & Global Rollout", "dueWeek": 24 }
+  ]
+}
