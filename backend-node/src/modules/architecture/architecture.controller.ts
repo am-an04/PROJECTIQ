@@ -7,13 +7,8 @@ import { sendSuccess } from '../../utils/response';
 export const generateArchitectureHandler = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const requirementResult = requirementService.analyzeRequirements(req.body);
-    const recommendations = scoringService.recommendTechnologies(
-      req.body.projectType || 'Technical',
-      requirementResult.detectedDomain,
-      requirementResult.keywords,
-      req.body.experienceLevel,
-      req.body.expectedScale
-    );
+    const ranking = scoringService.rank(req.body, requirementResult);
+    const { recommendations } = ranking;
 
     const arch = await architectureService.generateArchitecture(
       req.body,

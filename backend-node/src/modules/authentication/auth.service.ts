@@ -33,7 +33,7 @@ export class AuthService {
       name: input.name,
       email: input.email.toLowerCase(),
       passwordHash,
-      role: input.role || 'user'
+      role: 'user'
     });
 
     const tokens = this.generateTokens(user._id.toString(), user.email, user.role);

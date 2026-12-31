@@ -1,3 +1,6 @@
+import {DesignReview} from '../components/DesignReview'
+import {Feasibility} from '../components/Feasibility'
+import {WorkflowView} from '../components/WorkflowView'
 import React from 'react';
 import { CheckSquare, ShieldCheck, Award, TrendingUp } from 'lucide-react';
 import { useProjects } from '../context/ProjectContext';
@@ -5,6 +8,12 @@ import { useProjects } from '../context/ProjectContext';
 export const WorkspaceEvaluation: React.FC = () => {
   const { activeProject } = useProjects();
 
+  if(activeProject?.snapshot.evaluation.review)return <div className="space-y-6">
+    <Feasibility project={activeProject} compact/>
+    <DesignReview key={activeProject.id} project={activeProject} editable/>
+    {activeProject.snapshot.workflow?.software===false&&<WorkflowView project={activeProject} view="evaluation"/>}
+  </div>
+  if(activeProject?.snapshot.workflow?.software===false) return <div className="space-y-6"><Feasibility project={activeProject} compact/><WorkflowView project={activeProject} view="evaluation"/></div>;
   if (!activeProject) {
     return (
       <div className="glass-panel p-8 rounded-3xl border border-emerald-500/20 text-center text-slate-400">
@@ -18,6 +27,7 @@ export const WorkspaceEvaluation: React.FC = () => {
 
   return (
     <div className="space-y-6">
+      <Feasibility project={activeProject} compact/>
       {/* Banner */}
       <div className="border-b border-emerald-500/20 pb-4 flex items-center justify-between">
         <div>
@@ -65,6 +75,9 @@ export const WorkspaceEvaluation: React.FC = () => {
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
           {[
+            { label: 'Security', val: activeProject.snapshot.evaluation.categoryScores.security },
+            { label: 'Technical quality', val: activeProject.snapshot.evaluation.categoryScores.technicalQuality },
+            { label: activeProject.snapshot.planning.feasibility?.complete===false?'Coverage of known costs and hours':'Feasibility', val: activeProject.snapshot.evaluation.categoryScores.feasibility },
             { label: 'Complexity', val: scores.complexity },
             { label: 'Innovation', val: scores.innovation },
             { label: 'Scalability', val: scores.scalability },
@@ -78,7 +91,10 @@ export const WorkspaceEvaluation: React.FC = () => {
         </div>
       </div>
 
-      {/* Actionable Improvement Suggestions */}
+      <section className="glass-panel p-5 rounded-2xl text-sm">
+        <h3 className="font-semibold mb-2">Strengths from the rule-based evaluation</h3>
+        {activeProject.snapshot.evaluation.strengths.map(item => <p key={item}>{item}</p>)}
+      </section>
       <div className="glass-panel p-6 rounded-3xl border border-emerald-500/20 space-y-4">
         <h3 className="text-sm font-bold text-slate-200 border-b border-emerald-500/20 pb-2">
           Actionable Career & Technical Improvements

@@ -1,4 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import {ForecastPanel} from '../components/ForecastPanel'
+import {DesignReview} from '../components/DesignReview'
+import {Blueprint} from '../components/Blueprint'
+import {Feasibility} from '../components/Feasibility'
+import { StackComparison } from '../components/StackComparison';
+import {WorkflowView} from '../components/WorkflowView'
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -17,36 +23,24 @@ import {
   Award,
   BookOpen
 } from 'lucide-react';
+import { IdeaHome } from './IdeaHome'
+import { useSearchParams } from 'react-router-dom'
+import { RequirementsForm } from './RequirementsForm';
 import { useProjects } from '../context/ProjectContext';
 
 export const ProjectWizard: React.FC = () => {
   const navigate = useNavigate();
-  const { wizardStep, setWizardStep, wizardData, setWizardData, createProjectFromWizard } = useProjects();
+  const { wizardStep, setWizardStep, resetWizard, editingId } = useProjects();
 
 
 
-  // Loading simulation states
-  const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const [analysisProgress, setAnalysisProgress] = useState(0);
-  const [analysisStatus, setAnalysisStatus] = useState('');
-
-  // Active generated project reference
   const { activeProject } = useProjects();
-
   const handleNextStep = () => {
-    if (wizardStep === 1) {
-      if (!wizardData.title.trim() || !wizardData.description.trim()) {
-        alert('Please fill out the Project Title and Description.');
-        return;
-      }
-      // Trigger AI Analysis simulation
-      setIsAnalyzing(true);
-      setAnalysisProgress(10);
-      setAnalysisStatus('Parsing requirements prompt...');
-    } else if (wizardStep === 6) {
+    if (wizardStep === 6) {
+      resetWizard();
       navigate('/dashboard');
     } else {
-      setWizardStep(wizardStep + 1);
+      setWizardStep(wizardStep+1);
     }
   };
 
@@ -58,39 +52,12 @@ export const ProjectWizard: React.FC = () => {
     }
   };
 
-  // Simulated AI generator progress bar
-  useEffect(() => {
-    if (!isAnalyzing) return;
-
-    const interval = setInterval(() => {
-      setAnalysisProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          setTimeout(() => {
-            setIsAnalyzing(false);
-            createProjectFromWizard();
-            setWizardStep(2);
-          }, 600);
-          return 100;
-        }
-
-        const next = prev + 15;
-        if (next < 30) setAnalysisStatus('Detecting functional domains...');
-        else if (next < 60) setAnalysisStatus('Comparing technology alternatives...');
-        else if (next < 85) setAnalysisStatus('Scaffolding database schema & API pathways...');
-        else setAnalysisStatus('Evaluating resume CV matching index...');
-
-        return next;
-      });
-    }, 450);
-
-    return () => clearInterval(interval);
-  }, [isAnalyzing]);
-
-
-
+  const [query]=useSearchParams()
+  const {wizardData}=useProjects()
+  if(wizardStep===1 && !editingId&&!wizardData.title&&query.get('mode')!=='details')return <IdeaHome createOnly/>
   // Form rendering helpers
-  const stepTitles = [
+  const flow=activeProject?.snapshot.workflow
+  const stepTitles = wizardStep>1 && flow?.software===false ? ['Project input','Requirements','Methods','Process design','Action plan','Readiness'] : [
     'Project Input',
     'Requirement Analysis',
     'Stack Recommendation',
@@ -102,8 +69,9 @@ export const ProjectWizard: React.FC = () => {
   return (
     <div className="max-w-4xl mx-auto space-y-6 relative pb-20">
 
-      {/* Wizard Step Stepper Indicator */}
-      {!isAnalyzing && (
+      {wizardStep > 1 && activeProject?.snapshot.mlPredictions.isFallback &&
+        <p role="status" className="p-3 text-amber-300">Saved with rule-based analysis. ML predictions are unavailable.</p>}
+      {wizardStep > 1 && (
         <div className="glass-panel p-4 rounded-2xl border border-white/[0.05] flex items-center justify-between overflow-x-auto gap-4 scrollbar-none">
           {stepTitles.map((title, index) => {
             const stepNum = index + 1;
@@ -139,32 +107,7 @@ export const ProjectWizard: React.FC = () => {
 
       {/* Main Container */}
       <AnimatePresence mode="wait">
-        {isAnalyzing ? (
-          // Simulation Loading View
-          <motion.div
-            key="analyzing"
-            initial={{ opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            className="glass-panel p-16 rounded-3xl border border-white/[0.08] text-center space-y-6 flex flex-col items-center justify-center min-h-[400px]"
-          >
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-aiCyan to-aiBlue flex items-center justify-center shadow-glow-cyan animate-pulse">
-              <Sparkles className="w-8 h-8 text-white" />
-            </div>
-            <div className="space-y-2">
-              <h3 className="font-bold text-lg text-white">ProjectIQ Generative Pipeline</h3>
-              <p className="text-xs text-slate-400 font-mono animate-pulse">{analysisStatus}</p>
-            </div>
-
-            {/* Loading Bar */}
-            <div className="w-64 h-1.5 bg-slate-900 rounded-full overflow-hidden border border-white/5">
-              <div
-                className="h-full bg-gradient-to-r from-aiCyan to-aiBlue transition-all duration-300"
-                style={{ width: `${analysisProgress}%` }}
-              ></div>
-            </div>
-          </motion.div>
-        ) : (
+        {wizardStep === 1 ? <RequirementsForm key={editingId || 'new'} /> : (
           <motion.div
             key={wizardStep}
             initial={{ opacity: 0, y: 10 }}
@@ -172,105 +115,11 @@ export const ProjectWizard: React.FC = () => {
             exit={{ opacity: 0, y: -10 }}
             className="glass-panel p-8 rounded-3xl border border-white/[0.06] shadow-xl space-y-6"
           >
-            {/* Step 1: Info Collection */}
-            {wizardStep === 1 && (
-              <div className="space-y-6">
-                <div className="border-b border-darkBorder pb-4">
-                  <h2 className="text-lg font-bold text-white">Step 1: Project Information</h2>
-                  <p className="text-xs text-slate-400">Define your project parameters to generate full technical architecture sheets instantly</p>
-                </div>
-
-                <div className="space-y-5">
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-slate-400">Project Title</label>
-                    <input
-                      type="text"
-                      value={wizardData.title}
-                      onChange={(e) => setWizardData(p => ({ ...p, title: e.target.value }))}
-                      placeholder="e.g., SecurlyAI or DevFlow Platform"
-                      className="glass-input w-full"
-                    />
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-slate-400">Description & Goals</label>
-                    <textarea
-                      value={wizardData.description}
-                      onChange={(e) => setWizardData(p => ({ ...p, description: e.target.value }))}
-                      placeholder="Describe what your product resolves, how users interact, and the core functional constraints."
-                      rows={5}
-                      className="glass-input w-full resize-none"
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <label className="text-xs font-semibold text-slate-400">Target Team Size</label>
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                      {[
-                        { size: 1, label: 'Solo Developer', desc: '1 Dev (MVP / POC)' },
-                        { size: 2, label: 'Small Team', desc: '2 Devs (Standard SaaS)' },
-                        { size: 4, label: 'Medium Team', desc: '3-4 Devs (Cloud Native)' },
-                        { size: 6, label: 'Large Team', desc: '5+ Devs (Enterprise)' }
-                      ].map((opt) => {
-                        const isSelected = wizardData.teamSize === opt.size || (opt.size === 6 && wizardData.teamSize >= 5) || (opt.size === 4 && (wizardData.teamSize === 3 || wizardData.teamSize === 4));
-                        return (
-                          <div
-                            key={opt.size}
-                            onClick={() => setWizardData(p => ({ ...p, teamSize: opt.size }))}
-                            className={`p-4 rounded-2xl border cursor-pointer transition-all duration-300 flex flex-col justify-between min-h-[100px] text-left group ${
-                              isSelected
-                                ? 'border-aiCyan bg-aiCyan/[0.04] shadow-glow-cyan'
-                                : 'border-white/[0.05] bg-white/[0.01] hover:border-white/[0.12] hover:bg-white/[0.03]'
-                            }`}
-                          >
-                            <span className={`text-xs font-bold transition-colors ${isSelected ? 'text-aiCyan' : 'text-slate-200 group-hover:text-white'}`}>
-                              {opt.label}
-                            </span>
-                            <span className="text-[10px] text-slate-500 font-light mt-2 leading-relaxed">
-                              {opt.desc}
-                            </span>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <label className="text-xs font-semibold text-slate-400">Target Project Level (Complexity)</label>
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                      {[
-                        { level: 'Easy', label: 'Easy Tier', desc: 'Simple single-server structure, MVC logic, 2 basic DB tables.' },
-                        { level: 'Intermediate', label: 'Intermediate Tier', desc: 'Standard relational setup, authorization flow, 3 DB tables.' },
-                        { level: 'Hard', label: 'Hard Tier', desc: 'Monorepos/Clean architecture, caching (Redis), state caches, 4-5 tables.' },
-                        { level: 'Expert', label: 'Expert Tier', desc: 'Distributed microservices, event streams (Kafka), enterprise auth, 5-6 tables.' }
-                      ].map((opt) => {
-                        const isSelected = wizardData.difficulty === opt.level;
-                        return (
-                          <div
-                            key={opt.level}
-                            onClick={() => setWizardData(p => ({ ...p, difficulty: opt.level as any }))}
-                            className={`p-4 rounded-2xl border cursor-pointer transition-all duration-300 flex flex-col justify-between min-h-[120px] text-left group ${
-                              isSelected
-                                ? 'border-aiBlue bg-aiBlue/[0.04] shadow-[0_0_15px_rgba(59,130,246,0.15)]'
-                                : 'border-white/[0.05] bg-white/[0.01] hover:border-white/[0.12] hover:bg-white/[0.03]'
-                            }`}
-                          >
-                            <span className={`text-xs font-bold transition-colors ${isSelected ? 'text-aiBlue' : 'text-slate-200 group-hover:text-white'}`}>
-                              {opt.label}
-                            </span>
-                            <span className="text-[10px] text-slate-500 font-light mt-2 leading-relaxed">
-                              {opt.desc}
-                            </span>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Step 3: Requirement Analysis Outputs */}
+            {activeProject && wizardStep===6 && <ForecastPanel data={activeProject.snapshot.mlPredictions} compact/>}
+            {activeProject && wizardStep===4 && <Blueprint project={activeProject}/>}
+            {activeProject && (wizardStep===5||wizardStep===6)&&<Feasibility project={activeProject} compact={wizardStep===6}/>}
+            {activeProject && wizardStep===6 && activeProject.snapshot.evaluation.review ? <DesignReview project={activeProject}/> : activeProject && flow?.software===false ? <WorkflowView project={activeProject} view={(['brief','brief','brief','recommendations','design','planning','evaluation'] as const)[wizardStep]}/> : <>
+            {activeProject && flow && wizardStep===4 && <WorkflowView project={activeProject} view="design"/>}
             {wizardStep === 2 && activeProject && (
               <div className="space-y-6">
                 <div className="border-b border-darkBorder pb-4">
@@ -289,10 +138,11 @@ export const ProjectWizard: React.FC = () => {
                     </p>
                   </div>
 
-                  {/* Confidence Index Gauge */}
+                  {activeProject.snapshot.requirement.successCriteria && <p className="text-sm text-emerald-300">
+                    Success criterion — {activeProject.snapshot.requirement.successCriteria}</p>}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="p-5 bg-white/[0.01] border border-white/[0.04] rounded-2xl flex flex-col justify-center">
-                      <span className="text-xs text-slate-500 block uppercase">Requirements Alignment Confidence</span>
+                      <span className="text-xs text-slate-500 block uppercase">Requirements completeness</span>
                       <div className="flex items-center gap-4 mt-3">
                         <div className="flex-1 h-2 bg-slate-900 rounded-full overflow-hidden border border-white/5">
                           <div className="h-full bg-gradient-to-r from-aiCyan to-aiBlue rounded-full" style={{ width: `${activeProject.analysis.confidence}%` }}></div>
@@ -340,7 +190,8 @@ export const ProjectWizard: React.FC = () => {
                 </div>
 
                 <div className="space-y-5">
-                  {/* Recommended Stack cards */}
+                  <StackComparison key={activeProject.id} snapshot={activeProject.snapshot} />
+      {/* Recommended Stack cards */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {activeProject.recommendation.recommendedStack.map((item, idx) => (
                       <div key={idx} className="p-4 bg-white/[0.01] border border-white/[0.04] rounded-2xl space-y-2 relative overflow-hidden">
@@ -366,7 +217,7 @@ export const ProjectWizard: React.FC = () => {
                         <div key={i} className="p-4 bg-white/[0.01] border border-white/[0.03] rounded-2xl space-y-3">
                           <div className="flex justify-between items-center border-b border-darkBorder/50 pb-2">
                             <span className="text-xs font-bold text-slate-200">{alt.name} ({alt.category})</span>
-                            <span className="text-[9px] px-2 py-0.5 bg-white/[0.04] text-slate-400 border border-white/[0.06] rounded font-semibold uppercase">Popularity: {alt.popularity}%</span>
+                            <span className="text-[9px] px-2 py-0.5 bg-white/[0.04] text-slate-400 border border-white/[0.06] rounded font-semibold uppercase">{alt.fit == null ? alt.learningCurve : "Stack fit "+alt.fit+"/100"}</span>
                           </div>
 
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
@@ -394,8 +245,8 @@ export const ProjectWizard: React.FC = () => {
                               <span className="text-[10px] font-semibold text-slate-300 mt-0.5 block">{alt.scalability}</span>
                             </div>
                             <div>
-                              <span className="text-[9px] text-slate-500 block uppercase">Community</span>
-                              <span className="text-[10px] font-semibold text-slate-300 mt-0.5 block">{alt.community}</span>
+                              <span className="text-[9px] text-slate-500 block uppercase">Category</span>
+                              <span className="text-[10px] font-semibold text-slate-300 mt-0.5 block">{alt.category}</span>
                             </div>
                           </div>
                         </div>
@@ -443,14 +294,15 @@ export const ProjectWizard: React.FC = () => {
                   <div className="space-y-3">
                     <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest px-1 flex items-center gap-1.5">
                       <Database className="w-4 h-4 text-aiCyan" />
-                      <span>Proposed Relational Database Schema</span>
+                      <span>Proposed database schema</span>
                     </label>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {activeProject.architecture.databaseDesign.map((table, idx) => (
+                      <p className="text-sm text-slate-300">{activeProject.snapshot.architecture.databaseArchitecture}</p>
+            {activeProject.architecture.databaseDesign.map((table, idx) => (
                         <div key={idx} className="p-4 bg-white/[0.01] border border-white/[0.04] rounded-2xl space-y-2">
                           <h4 className="font-bold text-xs text-white border-b border-darkBorder pb-1.5 flex items-center justify-between">
-                            <span>Table: {table.name}</span>
-                            <span className="text-[9px] text-slate-500 font-mono">SQL entity</span>
+                            <span>{table.name}</span>
+                            <span className="text-[9px] text-slate-500 font-mono">{activeProject.snapshot.architecture.design?.storage}</span>
                           </h4>
                           <div className="space-y-1 pt-1.5">
                             {table.columns.map((col, cIdx) => (
@@ -477,9 +329,10 @@ export const ProjectWizard: React.FC = () => {
 
                   {/* API Endpoints */}
                   <div className="space-y-3">
-                    <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest px-1">REST API Contract Endpoints</label>
+                    <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest px-1">API design</label>
                     <div className="space-y-2">
-                      {activeProject.architecture.apiStructure.map((api, i) => (
+                      <p className="text-sm text-slate-300">{activeProject.snapshot.architecture.apiArchitecture}</p>
+            {activeProject.architecture.apiStructure.map((api, i) => (
                         <div key={i} className="p-3 bg-white/[0.01] border border-white/[0.03] rounded-xl flex items-center justify-between gap-4">
                           <div className="flex items-center gap-3">
                             <span className={`text-[9px] font-extrabold px-2 py-0.5 rounded ${api.method === 'GET' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' :
@@ -543,7 +396,7 @@ export const ProjectWizard: React.FC = () => {
                         <div key={i} className="p-3.5 bg-white/[0.01] border border-white/[0.03] rounded-xl space-y-1.5">
                           <div className="flex justify-between items-start gap-4">
                             <h5 className="font-semibold text-xs text-slate-200 leading-normal">{path.topic}</h5>
-                            <span className="text-[9px] px-1.5 py-0.5 bg-white/[0.04] text-slate-400 border border-white/[0.06] rounded font-mono shrink-0">{path.hours} hours</span>
+                            <span className="text-[9px] px-1.5 py-0.5 bg-white/[0.04] text-slate-400 border border-white/[0.06] rounded font-mono shrink-0">Learning steps</span>
                           </div>
                           <p className="text-[10px] text-slate-500 leading-normal">{path.resource}</p>
                         </div>
@@ -698,21 +551,21 @@ export const ProjectWizard: React.FC = () => {
               </div>
             )}
 
-            {/* Stepper Footer actions */}
+            </>}{/* Stepper Footer actions */}
             <div className="border-t border-darkBorder pt-6 mt-6 flex justify-between">
               <button
                 onClick={handleBackStep}
                 className="flex items-center gap-1.5 px-4 py-2.5 bg-white/[0.02] border border-white/[0.06] hover:bg-white/[0.06] text-slate-400 hover:text-white rounded-xl text-xs font-semibold transition-all"
               >
                 <ArrowLeft className="w-4 h-4" />
-                <span>{wizardStep === 1 ? 'Back to Dashboard' : 'Back'}</span>
+                <span>{wizardStep === 2 ? 'Edit requirements' : 'Back'}</span>
               </button>
 
               <button
                 onClick={handleNextStep}
                 className="flex items-center gap-1.5 px-5 py-2.5 bg-gradient-to-r from-aiCyan to-aiBlue hover:from-cyan-400 hover:to-blue-500 text-white rounded-xl text-xs font-bold transition-all hover:-translate-y-0.5 active:translate-y-0 shadow-glow-cyan"
               >
-                <span>{wizardStep === 1 ? 'Generate AI Architecture' : wizardStep === 6 ? 'Return to Workspace' : 'Next'}</span>
+                <span>{wizardStep === 6 ? 'Return to Workspace' : 'Next'}</span>
                 {wizardStep < 6 && <ArrowRight className="w-4 h-4" />}
               </button>
             </div>

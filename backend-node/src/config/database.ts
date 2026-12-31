@@ -7,7 +7,7 @@ export const connectDatabase = async (): Promise<void> => {
     const conn = await mongoose.connect(env.MONGO_URI);
     console.log(`[Database] MongoDB connected: ${conn.connection.host}`);
   } catch (error) {
-    console.error('[Database] MongoDB connection error:', error);
+    console.error('[Database] MongoDB connection failed');
     // Don't crash process in dev mode if Mongo is unavailable, but log warning
     if (env.NODE_ENV === 'production') {
       process.exit(1);

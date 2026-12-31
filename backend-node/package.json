@@ -5,7 +5,7 @@
   "main": "dist/app.js",
   "type": "commonjs",
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && node -e \"require('fs').cpSync('src/knowledge','dist/knowledge',{recursive:true})\"",
     "start": "node dist/server.js",
     "dev": "ts-node src/server.ts"
   },

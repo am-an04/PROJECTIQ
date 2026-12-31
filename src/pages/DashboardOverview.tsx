@@ -18,11 +18,12 @@ export const DashboardOverview: React.FC = () => {
   const { projects, activeProject, setActiveProject, chatMessages, sendChatMessage, resetWizard } = useProjects();
   const [chatInput, setChatInput] = useState('');
 
+  const process=activeProject?.snapshot.workflow?.software===false;
   const stats = [
     { name: 'Active Workspaces', value: projects.length, icon: FileCode, color: 'text-emerald-400' },
-    { name: 'AI Platform Score', value: activeProject ? `${activeProject.evaluation.scores.overall}%` : 'N/A', icon: ShieldCheck, color: 'text-emerald-400' },
-    { name: 'Monthly Cloud Cost', value: activeProject ? activeProject.planning.costEstimate[0].cost.replace(' / Month', '') : 'N/A', icon: Database, color: 'text-green-400' },
-    { name: 'AI Confidence Rate', value: activeProject ? `${activeProject.analysis.confidence}%` : 'N/A', icon: ShieldCheck, color: 'text-emerald-400' },
+    { name: activeProject?.snapshot.evaluation.review?'Design coverage':process?'Brief readiness':'AI Platform Score', value: activeProject ? `${activeProject.evaluation.scores.overall}%` : 'N/A', icon: ShieldCheck, color: 'text-emerald-400' },
+    { name: process?'Project budget':'Estimated cloud cost / month', value: activeProject ? activeProject.planning.costEstimate[0].cost.replace(' / Month', '') : 'N/A', icon: Database, color: 'text-green-400' },
+    { name: 'Requirements completeness', value: activeProject ? `${activeProject.analysis.confidence}%` : 'N/A', icon: ShieldCheck, color: 'text-emerald-400' },
   ];
 
   const handleSendMessage = (e: React.FormEvent) => {
@@ -53,7 +54,7 @@ export const DashboardOverview: React.FC = () => {
             <ShieldCheck className="w-5 h-5 text-emerald-400 animate-pulse" />
           </h2>
           <p className="text-xs text-slate-300 max-w-xl font-normal leading-relaxed">
-            Analyze codebases, scaffold folder architectures, and evaluate engineering readiness. Switch active projects using the repo card grid below.
+            Review requirements, compare approaches and plan the next milestone. Choose a project below to open its workspace.
           </p>
         </div>
 
@@ -112,7 +113,7 @@ export const DashboardOverview: React.FC = () => {
                   onClick={() => navigate('/dashboard/workspace/recommendations')}
                   className="text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-1 hover:underline"
                 >
-                  <span>Explore Stack</span>
+                  <span>{process?'Explore methods':'Explore Stack'}</span>
                   <ChevronRight className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -168,7 +169,7 @@ export const DashboardOverview: React.FC = () => {
                     <p className="text-xs text-slate-400 line-clamp-2 mb-4">{p.description}</p>
 
                     <div className="flex items-center justify-between text-[11px] text-slate-400 pt-3 border-t border-emerald-500/10">
-                      <span>{p.difficulty} • {p.teamSize} Devs</span>
+                      <span>{p.difficulty} • {p.teamSize} people</span>
                       <span className="font-semibold text-emerald-400">{p.planning.costEstimate[0].cost}</span>
                     </div>
                   </div>
@@ -213,7 +214,7 @@ export const DashboardOverview: React.FC = () => {
                 type="text"
                 value={chatInput}
                 onChange={(e) => setChatInput(e.target.value)}
-                placeholder="Ask AI about tech stack or architecture..."
+                placeholder="Ask about your project..."
                 className="flex-1 bg-[#040805] border border-emerald-500/25 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400"
               />
               <button

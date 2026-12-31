@@ -1,0 +1,10 @@
+.git
+**/node_modules
+**/dist
+**/web
+**/.env*
+**/*.csv
+**/.venv
+**/__pycache__
+tests
+backend-python/models/registry

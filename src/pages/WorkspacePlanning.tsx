@@ -1,3 +1,6 @@
+import {Link} from 'react-router-dom'
+import {Feasibility} from '../components/Feasibility'
+import {WorkflowView} from '../components/WorkflowView'
 import React from 'react';
 import { CalendarRange, DollarSign, AlertTriangle, BookOpen, ShieldCheck } from 'lucide-react';
 import { useProjects } from '../context/ProjectContext';
@@ -5,6 +8,7 @@ import { useProjects } from '../context/ProjectContext';
 export const WorkspacePlanning: React.FC = () => {
   const { activeProject } = useProjects();
 
+  if(activeProject?.snapshot.workflow?.software===false) return <div className="space-y-6"><Link className="block text-sm text-emerald-300" to="/dashboard/workspace/execution">Open execution board and UI preview →</Link><Feasibility project={activeProject} /><WorkflowView project={activeProject} view="planning"/></div>;
   if (!activeProject) {
     return (
       <div className="glass-panel p-8 rounded-3xl border border-emerald-500/20 text-center text-slate-400">
@@ -17,12 +21,14 @@ export const WorkspacePlanning: React.FC = () => {
 
   return (
     <div className="space-y-6">
+      <Link className="block text-sm text-emerald-300" to="/dashboard/workspace/execution">Open execution board and UI preview →</Link><Feasibility project={activeProject} />
+      {activeProject.snapshot.workflow && <WorkflowView project={activeProject} view="design"/>}
       {/* Banner */}
       <div className="border-b border-emerald-500/20 pb-4 flex items-center justify-between">
         <div>
           <h2 className="text-xl font-black text-white flex items-center gap-2">
             <CalendarRange className="w-5 h-5 text-emerald-400" />
-            <span>Development Roadmap & Gantt Planning</span>
+            <span>Development roadmap and weekly tasks</span>
           </h2>
           <p className="text-xs text-slate-400 mt-0.5">Sprint scheduling, cost estimations, risk mitigations, and curated learning paths</p>
         </div>
@@ -32,7 +38,13 @@ export const WorkspacePlanning: React.FC = () => {
         </div>
       </div>
 
-      {/* Milestones Timeline */}
+      <details className="glass-panel rounded-xl p-5 text-sm">
+        <summary className="cursor-pointer">Weekly tasks ({activeProject.snapshot.planning.estimatedWeeks} weeks)</summary>
+        {planning.sprintPlanning.map(w => <div className="mt-3" key={w.sprint}>
+          <strong>{w.sprint} · {w.goals.join(', ')}</strong>
+          {w.tasks.map(task => <p key={task}>{task}</p>)}
+        </div>)}
+      </details>
       <div className="glass-panel p-6 rounded-3xl border border-emerald-500/20 space-y-4">
         <h3 className="text-sm font-bold text-slate-200 border-b border-emerald-500/20 pb-2">
           Milestones & Delivery Schedule
@@ -104,7 +116,7 @@ export const WorkspacePlanning: React.FC = () => {
             <div key={idx} className="p-4 bg-[#040805] border border-emerald-500/20 rounded-2xl space-y-1">
               <h5 className="font-bold text-xs text-emerald-400">{lp.topic}</h5>
               <p className="text-[11px] text-slate-400">{lp.resource}</p>
-              <span className="text-[10px] font-mono text-emerald-400 block pt-1">{lp.hours} Hours Estimated</span>
+              <span className="text-[10px] font-mono text-emerald-400 block pt-1">Learning steps</span>
             </div>
           ))}
         </div>

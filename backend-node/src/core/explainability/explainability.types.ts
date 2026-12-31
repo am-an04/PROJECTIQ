@@ -13,6 +13,12 @@ export interface ExplanationDetail {
 }
 
 export interface SystemExplanation {
+  stackScore: number;
+  evaluated: number;
+  warnings: string[];
+  exclusions: string[];
+  weights: Record<string, number>;
+  version: string;
   summary: string;
   details: ExplanationDetail[];
 }

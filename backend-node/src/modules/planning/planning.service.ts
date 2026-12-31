@@ -1,3 +1,5 @@
+import {estimate} from '../../core/feasibility/estimate';
+import {buildWorkflow} from '../../core/workflow/workflow';
 import { knowledgeService } from '../../core/knowledge/knowledge.service';
 import { RawProjectInput } from '../../core/preprocessing/preprocessing.types';
 import { RequirementAnalysisResult } from '../../core/requirement/requirement.types';
@@ -9,64 +11,50 @@ export class PlanningService {
     input: RawProjectInput,
     requirementResult: RequirementAnalysisResult,
     recommendations: TechnologyRecommendationResult[],
-    projectId?: string
+    projectId?: string,
+    persist = true
   ) {
-    const projectType = input.projectType || 'Technical';
-    const phases = knowledgeService.getPhasesForProjectType(projectType);
-    const milestoneTemplates = knowledgeService.getMilestonesForComplexity(requirementResult.projectComplexity);
-
-    // Calculate total weeks
-    const estimates = knowledgeService.getDurationEstimates();
-    const baseWeeks = estimates.baseDurationWeeks[requirementResult.projectComplexity] || 8;
-    const domainMult = estimates.domainMultipliers[requirementResult.detectedDomain] || 1.0;
-    const teamMod = estimates.teamSizeModifiers[String(input.teamSize || 2)] || 1.0;
-    const totalWeeks = Math.max(2, Math.round(baseWeeks * domainMult * teamMod));
-
-    // Generate weekly plan
-    const weeklyPlan: any[] = [];
-    for (let week = 1; week <= totalWeeks; week++) {
-      let phaseName = phases[0]?.name || 'Phase 1';
-      if (week > totalWeeks * 0.75) {
-        phaseName = phases[phases.length - 1]?.name || 'Final Rollout & Launch';
-      } else if (week > totalWeeks * 0.4) {
-        phaseName = phases[Math.min(2, phases.length - 1)]?.name || 'Core Execution';
-      }
-
-      weeklyPlan.push({
-        weekNumber: week,
-        focusArea: phaseName,
-        tasks: [
-          `Execute Sprint tasks for ${phaseName} (Week ${week})`,
-          `Run quality checks and review milestone deliverables`
-        ]
-      });
-    }
-
-    // Compile learning paths from recommended technologies
-    const learningPath: any[] = recommendations.map(rec => ({
-      technology: rec.technology.name,
-      steps: knowledgeService.getLearningPathForTech(rec.technology.id)
+    const flow=buildWorkflow(input);
+    const assessment=estimate(input,flow);
+    const phases=flow.stages;
+    const totalWeeks=phases[phases.length-1].dueWeek;
+    const milestoneTemplates=phases.map(s=>({title:s.deliverable,dueWeek:s.dueWeek,owner:s.owner,dependsOn:s.dependsOn}));
+    const weeklyPlan=Array.from({length:totalWeeks},(_,idx)=>{
+      const weekNumber=idx+1;
+      const due=phases.filter(s=>s.dueWeek===weekNumber);
+      const active=due.length?due:[phases.find(s=>s.dueWeek>weekNumber)!];
+      return {weekNumber,focusArea:active.map(s=>s.name).join(' / '),
+        tasks:active.flatMap(s=>[s.description,(due.length?'Review and deliver ':'Prepare ')+s.deliverable+' · '+s.owner])};
+    });
+    const learningPath = recommendations.map(rec=>({
+      technology:rec.technology.name,
+      steps:flow.software?knowledgeService.getLearningPathForTech(rec.technology.id):
+        ['Review '+rec.technology.name+' for '+flow.scope,'Practice with '+phases[1].deliverable,'Review results with '+flow.owner]
     }));
 
-    const doc = await PlanningModel.create({
+    const doc = new PlanningModel({
       projectId: projectId || undefined,
       developmentPhases: phases,
       milestones: milestoneTemplates,
       weeklyPlan,
       estimatedWeeks: totalWeeks,
-      estimatedCost: input.budget || 5000,
+      availableBudget: input.budget,
+      estimatedCost: assessment.complete ? assessment.current.total : null,
       learningPath,
       risks: requirementResult.risks
     });
 
+    if (persist) await doc.save();
+
     return {
-      planId: doc._id,
+      planId: doc._id,workflow:flow,feasibility:assessment,
       projectId,
       developmentPhases: phases,
       milestones: milestoneTemplates,
       weeklyPlan,
       estimatedWeeks: totalWeeks,
-      estimatedCost: input.budget || 5000,
+      availableBudget: input.budget,
+      estimatedCost: assessment.complete ? assessment.current.total : null,
       learningPath,
       risks: requirementResult.risks
     };

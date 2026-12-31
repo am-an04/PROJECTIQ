@@ -1,3 +1,4 @@
+import { Types } from 'mongoose';
 import { AnalyticsModel } from './analytics.model';
 import { ProjectModel } from '../project/project.model';
 
@@ -11,13 +12,16 @@ export class AnalyticsService {
     });
   }
 
-  public async getSystemAnalytics() {
-    const totalProjects = await ProjectModel.countDocuments();
+  public async getSystemAnalytics(userId: string) {
+    const owner = new Types.ObjectId(userId);
+    const totalProjects = await ProjectModel.countDocuments({createdBy:owner});
     const domainCounts = await ProjectModel.aggregate([
-      { $group: { _id: '$domain', count: { $sum: 1 } } },
+      { $match: {createdBy:owner} },
+      { $group: { _id: {$ifNull:['$snapshot.requirement.detectedDomain','$domain']}, count: { $sum: 1 } } },
       { $sort: { count: -1 } }
     ]);
     const eventCounts = await AnalyticsModel.aggregate([
+      { $match: {userId:owner} },
       { $group: { _id: '$eventType', count: { $sum: 1 } } }
     ]);
 

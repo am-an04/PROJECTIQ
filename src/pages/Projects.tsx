@@ -5,7 +5,17 @@ import { useProjects } from '../context/ProjectContext';
 
 export const Projects: React.FC = () => {
   const navigate = useNavigate();
-  const { projects, activeProject, setActiveProject, resetWizard, deleteProject } = useProjects();
+  const { drafts, editProject, projects, activeProject, setActiveProject, resetWizard, deleteProject } = useProjects();
+  const [busy,setBusy] = useState(false);
+  const runAnalysis = async (id:string) => {
+    setBusy(true);
+    try {
+      await editProject(id);
+      navigate('/dashboard/create');
+    } catch {
+      window.alert('Could not load the saved requirements.');
+    } finally { setBusy(false); }
+  };
   const [searchTerm, setSearchTerm] = useState('');
   const [domainFilter, setDomainFilter] = useState('All');
 
@@ -32,7 +42,7 @@ export const Projects: React.FC = () => {
             <Briefcase className="w-5 h-5 text-emerald-400" />
             <span>Workspace Repository</span>
           </h2>
-          <p className="text-xs text-slate-400 mt-0.5">Manage, filter, and load your AI-generated software projects</p>
+          <p className="text-xs text-slate-400 mt-0.5">Manage, filter, and load your saved projects</p>
         </div>
         <button 
           onClick={handleCreate}
@@ -43,7 +53,16 @@ export const Projects: React.FC = () => {
         </button>
       </div>
 
-      {/* Filters Bar */}
+        {drafts.map(d => <div key={d._id} className="flex justify-between rounded-xl bg-slate-900 p-4">
+        <span>{d.title} · Awaiting analysis</span>
+        <button disabled={busy} onClick={() => runAnalysis(d._id)}>Review requirements</button>
+      </div>)}
+      {activeProject && <div className="text-sm text-slate-300">
+        {activeProject.snapshot.mlPredictions.isFallback && 'ML predictions were unavailable. '}
+        <button className="text-emerald-300" disabled={busy} onClick={() => runAnalysis(activeProject.id)}>
+          Edit requirements for {activeProject.title}
+        </button>
+      </div>}
       <div className="flex flex-col sm:flex-row gap-3 items-center justify-between">
         {/* Search */}
         <div className="relative w-full sm:w-80">
@@ -83,7 +102,7 @@ export const Projects: React.FC = () => {
               key={p.id}
               onClick={() => {
                 setActiveProject(p);
-                navigate('/dashboard');
+                navigate('/dashboard/workspace/blueprint');
               }}
               className={`glass-panel p-6 rounded-3xl border transition-all cursor-pointer relative group flex flex-col justify-between min-h-[220px] ${
                 isActive 

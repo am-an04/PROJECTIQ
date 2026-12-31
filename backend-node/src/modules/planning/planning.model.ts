@@ -6,7 +6,8 @@ export interface IPlanningResult extends Document {
   milestones: any[];
   weeklyPlan: any[];
   estimatedWeeks: number;
-  estimatedCost: number;
+  availableBudget?: number;
+  estimatedCost: number | null;
   learningPath: any[];
   risks: string[];
   createdAt: Date;
@@ -19,7 +20,8 @@ const planningResultSchema = new Schema<IPlanningResult>(
     milestones: [{ type: Schema.Types.Mixed }],
     weeklyPlan: [{ type: Schema.Types.Mixed }],
     estimatedWeeks: { type: Number, default: 8 },
-    estimatedCost: { type: Number, default: 5000 },
+    availableBudget: Number,
+    estimatedCost: { type:Number, default:null },
     learningPath: [{ type: Schema.Types.Mixed }],
     risks: [{ type: String }]
   },

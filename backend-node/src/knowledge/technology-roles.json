@@ -1,18 +1,47 @@
 {
   "Technical": {
-    "Frontend Framework": ["react", "nextjs", "vue", "angular"],
-    "Backend API": ["node", "fastapi", "nestjs", "spring-boot"],
-    "Primary Database": ["postgresql", "mongodb"],
-    "Caching & Sessions": ["redis"],
-    "DevOps & Deployment": ["docker"]
+    "Frontend Framework": [
+      "react",
+      "nextjs",
+      "vue",
+      "angular"
+    ],
+    "Backend API": [
+      "node",
+      "fastapi",
+      "nestjs",
+      "spring-boot"
+    ],
+    "Primary Database": [
+      "postgresql",
+      "mongodb",
+      "sqlite"
+    ],
+    "Caching & Sessions": [
+      "redis"
+    ],
+    "DevOps & Deployment": [
+      "docker"
+    ]
   },
   "Non-Technical": {
-    "Project Methodology": ["agile-scrum", "design-thinking"],
-    "Collaboration Framework": ["agile-scrum"]
+    "Project Methodology": [
+      "agile-scrum",
+      "design-thinking",
+      "kanban"
+    ]
   },
   "Research": {
-    "Core Analysis Engine": ["fastapi"],
-    "Primary Database": ["postgresql"],
-    "Methodology": ["design-thinking"]
+    "Core Analysis Engine": [
+      "fastapi",
+      "jupyter"
+    ],
+    "Primary Database": [
+      "postgresql",
+      "sqlite"
+    ],
+    "Methodology": [
+      "design-thinking"
+    ]
   }
 }

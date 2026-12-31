@@ -110,7 +110,7 @@ export const Settings: React.FC = () => {
           </div>
         </div>
 
-        {/* Credentials & Provider Selection */}
+        <p className="text-sm text-slate-300">Profile edits apply to this browser. Optional AI keys are stored for this tab. Using an external provider sends your prompt and project context to that provider.</p>
         <div className="glass-panel p-6 rounded-3xl border border-emerald-500/20 space-y-4">
           <div className="flex justify-between items-center">
             <h3 className="font-bold text-sm text-slate-200 flex items-center gap-2">

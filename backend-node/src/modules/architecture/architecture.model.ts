@@ -2,6 +2,7 @@ import mongoose, { Schema, Document } from 'mongoose';
 
 export interface IArchitectureResult extends Document {
   projectId?: mongoose.Types.ObjectId;
+  design?:unknown;
   architecturalPattern: string;
   frontendArchitecture: string;
   backendArchitecture: string;
@@ -17,6 +18,7 @@ export interface IArchitectureResult extends Document {
 const architectureResultSchema = new Schema<IArchitectureResult>(
   {
     projectId: { type: Schema.Types.ObjectId, ref: 'Project', index: true },
+    design:Schema.Types.Mixed,
     architecturalPattern: { type: String, required: true },
     frontendArchitecture: { type: String, required: true },
     backendArchitecture: { type: String, required: true },

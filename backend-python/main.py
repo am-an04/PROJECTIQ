@@ -13,11 +13,14 @@ app = FastAPI(
     version="1.0.0"
 )
 
+import forecast
+app.include_router(forecast.router)
+
 # CORS configuration
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=[o.strip() for o in os.getenv("CORS_ORIGIN","http://localhost:5173,http://127.0.0.1:5173").split(",")],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -162,6 +165,8 @@ def health_check():
     return {
         "status": "online",
         "has_trained_models": has_models,
+        "phase9_ready": forecast.bundle is not None,
+        "active_model": forecast.version if forecast.bundle else None,
         "mode": "ML Inference" if has_models else "Algorithmic Fallback"
     }
 
@@ -195,7 +200,7 @@ def predict_success(data: SuccessInput):
 @app.post("/api/v1/predict/complexity")
 def predict_complexity(data: ComplexityInput):
     exp = data.experience or "Intermediate"
-    bgt = data.budget or 10000.0
+    bgt = data.budget if data.budget is not None else 10000.0
     ts = data.team_size or 3
     X = construct_features(data.title, data.description, data.domain, data.difficulty, exp, bgt, ts)
     

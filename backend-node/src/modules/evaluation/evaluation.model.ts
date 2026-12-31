@@ -2,10 +2,11 @@ import mongoose, { Schema, Document } from 'mongoose';
 
 export interface IEvaluationResult extends Document {
   projectId?: mongoose.Types.ObjectId;
+  review?:unknown;
   overallScore: number;
   categoryScores: Record<string, number>;
-  resumeImpactScore: number;
-  placementReadinessScore: number;
+  resumeImpactScore: number|null;
+  placementReadinessScore: number|null;
   strengths: string[];
   weaknesses: string[];
   risks: string[];
@@ -16,10 +17,11 @@ export interface IEvaluationResult extends Document {
 const evaluationResultSchema = new Schema<IEvaluationResult>(
   {
     projectId: { type: Schema.Types.ObjectId, ref: 'Project', index: true },
+    review:Schema.Types.Mixed,
     overallScore: { type: Number, required: true },
     categoryScores: { type: Schema.Types.Mixed, required: true },
-    resumeImpactScore: { type: Number, required: true },
-    placementReadinessScore: { type: Number, required: true },
+    resumeImpactScore: { type: Number, default:null },
+    placementReadinessScore: { type: Number, default:null },
     strengths: [{ type: String }],
     weaknesses: [{ type: String }],
     risks: [{ type: String }],

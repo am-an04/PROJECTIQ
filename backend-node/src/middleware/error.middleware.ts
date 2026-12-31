@@ -3,16 +3,11 @@ import { AppError } from '../utils/errors';
 import { sendError } from '../utils/response';
 import { logger } from '../utils/logger';
 
-export const globalErrorHandler = (
-  err: any,
-  req: Request,
-  res: Response,
-  _next: NextFunction
-): Response => {
-  logger.error(`[Error] ${req.method} ${req.originalUrl}: ${err.message}`, {
-    stack: process.env.NODE_ENV === 'development' ? err.stack : undefined,
-    errors: err.errors
-  });
+export const globalErrorHandler = (err: any, req: Request, res: Response, _next: NextFunction): Response => {
+  logger.error('[Request failed] ' + req.method + ' ' + req.path + ' ' + (err.name || 'Error'));
+  if (err.type === 'entity.too.large') return sendError(res, 'Request exceeds 2 MB', 413);
+  if (err.type === 'entity.parse.failed') return sendError(res, 'Malformed request body', 400);
+  if (err.name === 'CastError') return sendError(res, 'Invalid request parameter', 400);
 
   if (err instanceof AppError) {
     return sendError(res, err.message, err.statusCode, err.errors);
@@ -33,6 +28,6 @@ export const globalErrorHandler = (
   return sendError(
     res,
     process.env.NODE_ENV === 'production' ? 'Internal server error' : err.message || 'Server error',
-    500
+    500,
   );
 };

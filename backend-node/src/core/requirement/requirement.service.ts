@@ -1,17 +1,30 @@
+import {buildWorkflow} from '../workflow/workflow';
+import { review } from './clarification';
 import { RawProjectInput } from '../preprocessing/preprocessing.types';
 import { preprocessingService } from '../preprocessing/preprocessing.service';
 import { RequirementAnalysisResult } from './requirement.types';
-import { classifyDomains, calculateComplexityLevel } from './requirement.utils';
+import { calculateComplexityLevel } from './requirement.utils';
 
 export class RequirementService {
   public analyzeRequirements(input: RawProjectInput): RequirementAnalysisResult {
-    const preprocessed = preprocessingService.preprocessInput(input);
-    const combinedText = preprocessed.combinedText.normalized;
+    const check = review(input);
+    const flow=buildWorkflow(input);
+    const answers = input.answers || {};
+    const scope = [...(input.features || [])];
+    const applies = (field: string) => check.fields.some(q => q.field === 'answers.' + field);
+    if (applies('payments') && answers.payments && answers.payments !== 'No payments')
+      scope.push('Payments via ' + answers.payments);
+    if (applies('tracking') && answers.tracking && answers.tracking !== 'No tracking')
+      scope.push('Delivery tracking using ' + answers.tracking);
+    if (applies('method') && answers.method) scope.push('Research method — ' + answers.method);
+    if (applies('owner') && answers.owner) scope.push('Operational handover to ' + answers.owner);
+    if (applies('dataSource') && answers.dataSource) scope.push('Data sourcing — ' + answers.dataSource);
+    const preprocessed = preprocessingService.preprocessInput({...input, features:[...new Set(scope)]});
     const keywords = preprocessed.combinedText.keywords.slice(0, 15);
 
-    const domains = classifyDomains(combinedText, input.domain);
+    const domains = check.domains;
     const primaryDomain = domains[0]?.domain || input.domain || 'Web Development';
-    const primaryDomainConfidence = domains[0]?.confidence || 0.85;
+    const primaryDomainConfidence = domains[0]?.confidence ?? 0;
 
     const featureCount = preprocessed.cleanedFeatures.length;
     const complexityInfo = calculateComplexityLevel(featureCount, keywords, input.expectedScale);
@@ -21,37 +34,39 @@ export class RequirementService {
       : [`Provide core user functionality for ${input.title || 'the project'}`];
 
     const technicalRequirements: string[] = [];
-    if (input.projectType === 'Non-Technical') {
-      technicalRequirements.push('Operational workflow mapping & standard operating procedure (SOP)');
-      technicalRequirements.push('Stakeholder reporting & KPI analytics dashboard');
-    } else if (input.projectType === 'Research') {
-      technicalRequirements.push('Data collection & scientific preprocessing pipeline');
-      technicalRequirements.push('Statistical model evaluation & empirical reporting');
+    if (!flow.software) {
+      technicalRequirements.push(flow.design,...flow.stages.map(stage=>stage.deliverable));
+      if(flow.method) technicalRequirements.push('Approach — '+flow.method);
     } else {
+      if(flow.track==='AI/ML') technicalRequirements.push('Held-out evaluation using '+flow.method,'Model versioning and drift monitoring');
       technicalRequirements.push('Secure authentication & role-based access control');
       technicalRequirements.push('RESTful API backend service layer');
       technicalRequirements.push('Persistent database storage layer');
-      if (input.expectedScale && input.expectedScale !== 'Small') {
+      if (['Regional','Enterprise','Millions of Users'].includes(input.expectedScale || '')) {
         technicalRequirements.push('Scalable caching & high throughput streaming');
       }
     }
 
-    const constraints = input.constraints || [];
-    if (input.budget && input.budget < 5000) {
+    if (applies('platform') && answers.platform) technicalRequirements.push('Target platform — ' + answers.platform);
+    const constraints = [...(input.constraints || [])];
+    const nonFunctionalRequirements = [...constraints];
+    if (applies('payments') && answers.payments === 'No payments') constraints.push('No payment processing');
+    if (applies('tracking') && answers.tracking === 'No tracking') constraints.push('No delivery tracking');
+    if (applies('privacy') && answers.privacy) nonFunctionalRequirements.push('Privacy — ' + answers.privacy);
+    if (input.expectedScale) nonFunctionalRequirements.push('Scale — ' + input.expectedScale);
+    if (input.budget !== undefined && input.budget < 5000 && input.projectType === 'Technical') {
       constraints.push('Low initial cloud infrastructure budget constraint');
     }
 
-    const risks: string[] = [];
+    const risks: string[] = [...check.warnings, flow.risk];
     if (complexityInfo.level === 'Hard' || complexityInfo.level === 'Expert') {
-      risks.push('High architectural complexity may extend initial delivery timeline');
+      risks.push('High project complexity may extend delivery time');
     }
     if (input.teamSize && input.teamSize <= 2 && (complexityInfo.level === 'Hard' || complexityInfo.level === 'Expert')) {
       risks.push('Resource bottleneck due to small team size relative to project complexity');
     }
 
-    const missingInformation: string[] = [];
-    if (!input.targetUsers) missingInformation.push('Target user personas underspecified');
-    if (!input.expectedScale) missingInformation.push('Expected traffic scale underspecified');
+    const missingInformation = check.questions.map(q => q.prompt);
 
     return {
       detectedDomain: primaryDomain,
@@ -65,8 +80,8 @@ export class RequirementService {
       technicalRequirements,
       constraints,
       risks,
-      missingInformation,
-      confidence: Math.round(((primaryDomainConfidence + 0.9) / 2) * 100) / 100
+      missingInformation, successCriteria: answers.outcome, nonFunctionalRequirements, completeness:check.completeness,
+      confidence: primaryDomainConfidence
     };
   }
 }

@@ -1,3 +1,5 @@
+import { blueprint } from './blueprint';
+import { buildWorkflow } from '../../core/workflow/workflow';
 import { RawProjectInput } from '../../core/preprocessing/preprocessing.types';
 import { RequirementAnalysisResult } from '../../core/requirement/requirement.types';
 import { TechnologyRecommendationResult } from '../../core/scoring/scoring.types';
@@ -8,7 +10,8 @@ export class ArchitectureService {
     input: RawProjectInput,
     requirementResult: RequirementAnalysisResult,
     recommendations: TechnologyRecommendationResult[],
-    projectId?: string
+    projectId?: string,
+    persist = true,
   ) {
     const scale = input.expectedScale || 'Medium';
     const teamSize = input.teamSize || 2;
@@ -25,44 +28,71 @@ export class ArchitectureService {
       architecturalPattern = 'Layered Monolith Architecture';
     }
 
-    const feTech = recommendations.find(r => r.category === 'Frontend Framework')?.technology.name || 'React / Next.js';
-    const beTech = recommendations.find(r => r.category === 'Backend API')?.technology.name || 'Node.js Express / FastAPI';
-    const dbTech = recommendations.find(r => r.category === 'Primary Database')?.technology.name || 'PostgreSQL / MongoDB';
+    const selected = (role: string) => recommendations.find((r) => r.category === role)?.technology.name;
+    const clients = [selected('Frontend Framework'), selected('Mobile client')].filter(Boolean);
+    const analysis = selected('Core Analysis Engine');
+    const database = selected('Primary Database');
+    const api = selected('Backend API');
+    const tooling = selected('DevOps & Deployment');
+    const process = selected('Project Methodology') || selected('Methodology');
+    const app = projectType === 'Technical';
 
-    const folderStructure = [
-      'src/',
-      '├── config/          # Environment & Database config',
-      '├── core/            # Business intelligence & core domain engines',
-      '├── modules/         # Modular feature controllers, services & routes',
-      '├── middleware/      # Authentication, rate limiting & error handlers',
-      '├── utils/           # Helper utilities & centralized logging',
-      '└── knowledge/       # Knowledge catalog JSON files'
-    ];
+    const flow = buildWorkflow(input);
+    if (!app || flow.track === 'AI/ML') architecturalPattern = flow.design;
+    const design = blueprint(
+      input,
+      flow,
+      {
+        client: clients.join(' + ') || input.answers?.platform || 'External client',
+        api: api || 'Application API',
+        db: database || 'Data store',
+        cache: selected('Caching & Sessions'),
+        tooling,
+        model: selected('Model development'),
+      },
+      requirementResult.detectedDomain,
+    );
+    const folderStructure = design.folders;
+    const dataFlow =
+      !app || flow.track === 'AI/ML'
+        ? flow.stages.map((s) => s.name + ' → ' + s.deliverable)
+        : [
+            (clients.join(' + ') || input.answers?.platform || 'External client') + ' → ' + api,
+            api + ' → ' + database,
+            ...(selected('Caching & Sessions') ? [api + ' → ' + selected('Caching & Sessions')] : []),
+          ];
 
-    const dataFlow = [
-      'Client Application Request ──► Gateway Middleware (Auth & Rate Limit)',
-      'Gateway ──► Core Service Layer (Business Validation)',
-      'Service Layer ──► Repository Layer ──► Primary Database (Persistence)',
-      'Service Layer ─── (Async HTTP Bridge) ───► ML Inference Engine'
-    ];
-
-    const doc = await ArchitectureModel.create({
+    const doc = new ArchitectureModel({
       projectId: projectId || undefined,
       architecturalPattern,
-      frontendArchitecture: `${feTech} Single Page Client with Component State Management`,
-      backendArchitecture: `${beTech} REST API Gateway with Feature-First Controllers`,
-      databaseArchitecture: `${dbTech} persistent storage with indexing & query optimization`,
-      apiArchitecture: 'RESTful JSON API with OpenAPI/Swagger schema validation',
-      authenticationArchitecture: 'Stateless JWT Bearer Token Auth with Refresh Token Security',
-      deploymentArchitecture: input.deploymentPreference || 'Docker Containerization with AWS ECS / EC2 deployment',
+      design,
+      frontendArchitecture:
+        clients.join(' + ') ||
+        (app ? input.answers?.platform || 'External client' : 'No application client selected'),
+      backendArchitecture: api
+        ? api + ' API with feature-based modules'
+        : analysis || process || 'No backend selected',
+      databaseArchitecture: database
+        ? database + ' storage with indexing where appropriate'
+        : 'No database required by this workflow',
+      apiArchitecture: api ? 'REST API with request validation' : 'No separate API selected',
+      authenticationArchitecture: app
+        ? 'Define access roles and protect sessions'
+        : 'Define access to shared resources',
+      deploymentArchitecture:
+        [tooling, input.deploymentPreference].filter(Boolean).join(' · ') || 'Deployment target undecided',
       folderStructure,
-      dataFlow
+      dataFlow,
     });
+
+    if (persist) await doc.save();
 
     return {
       architectureId: doc._id,
+      process: flow.stages,
       projectId,
       architecturalPattern,
+      design,
       frontendArchitecture: doc.frontendArchitecture,
       backendArchitecture: doc.backendArchitecture,
       databaseArchitecture: doc.databaseArchitecture,
@@ -70,7 +100,7 @@ export class ArchitectureService {
       authenticationArchitecture: doc.authenticationArchitecture,
       deploymentArchitecture: doc.deploymentArchitecture,
       folderStructure,
-      dataFlow
+      dataFlow,
     };
   }
 }

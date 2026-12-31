@@ -20,6 +20,11 @@ export class MLClient {
     });
   }
 
+  public async forecast(input:Record<string,number>) {
+    const response=await this.client.post('/api/v1/predict/project',input)
+    return response.data
+  }
+
   public async predictSuccess(payload: PredictSuccessPayload): Promise<PredictSuccessResponse> {
     try {
       const res = await this.client.post<PredictSuccessResponse>('/api/v1/predict/success', payload);

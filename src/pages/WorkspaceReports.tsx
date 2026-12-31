@@ -1,7 +1,24 @@
+import {ForecastPanel} from '../components/ForecastPanel'
+import {DesignReview} from '../components/DesignReview'
+import {Blueprint} from '../components/Blueprint'
+import {Feasibility} from '../components/Feasibility'
+import {WorkflowView} from '../components/WorkflowView'
 import React, { useState } from 'react';
 import { FileText, Copy, Printer, ShieldCheck, Download, Check } from 'lucide-react';
 import { useProjects } from '../context/ProjectContext';
 import { api } from '../api';
+
+function CareerReport({text}:{text?:string}){
+  if(!text)return null
+  return <details open className="glass-panel p-5 rounded-xl">
+    <summary className="font-bold cursor-pointer">Career preparation</summary>
+    <div className="break-words text-sm space-y-2 mt-4">
+    {text.split('\n\n').map((line,i)=>line.startsWith('#')?
+      <h3 className="font-semibold text-emerald-300 pt-3" key={i}>{line.replace(/^#+ /,'')}</h3>:
+      <p key={i}>{line.replace(/^- /,'• ')}</p>)}
+    </div>
+  </details>
+}
 
 export const WorkspaceReports: React.FC = () => {
   const { activeProject } = useProjects();
@@ -24,6 +41,7 @@ export const WorkspaceReports: React.FC = () => {
   };
 
   const getMarkdownContent = () => {
+    if(activeProject.snapshot.workflow?.software===false) return activeProject.snapshot.workflow.markdown+'\n\n'+(activeProject.snapshot.career?.markdown??'')
     return `
 # ProjectIQ Intelligence Blueprint: ${activeProject.title}
 Domain: ${activeProject.domain}
@@ -32,6 +50,9 @@ Complexity Grade: ${activeProject.difficulty}
 
 ## 1. Project Specifications & Goals
 ${activeProject.description}
+${activeProject.assumed?.length?'Suggested fields to review — '+activeProject.assumed.join(', '):''}
+Success criterion — ${activeProject.snapshot.requirement.successCriteria || 'Unspecified'}
+${activeProject.analysis.summary}
 
 ### Selected Features
 ${activeProject.features.map(f => `- ${f}`).join('\n')}
@@ -44,20 +65,29 @@ ${recommendation.recommendedStack.map(item => `- **${item.category}**: ${item.na
 
 Why Selected:
 ${recommendation.whySelected}
+${[...activeProject.snapshot.explanation.warnings||[],...activeProject.snapshot.explanation.exclusions||[]].join('\n')}
+${activeProject.snapshot.recommendations.flatMap(r=>(r.comparisons||[]).map(c=>c.name+' — '+c.stackScore+'/100 stack fit. '+c.reason+' '+c.tradeoff)).join('\n')}
 
 ## 3. Recommended Directory Structure
 \`\`\`
 ${architecture.folderStructure}
 \`\`\`
 
-## 4. API Endpoint Contracts
-${architecture.apiStructure.map(api => `- **${api.method}** \`${api.path}\` - ${api.desc}`).join('\n')}
+## 4. Architecture
+${activeProject.snapshot.architecture.databaseArchitecture}
+${activeProject.snapshot.architecture.apiArchitecture}
+${activeProject.snapshot.architecture.deploymentArchitecture}
+${activeProject.snapshot.architecture.design?.markdown ?? architecture.apiStructure.map(api => `- **${api.method}** \`${api.path}\` - ${api.desc}`).join('\n')}
 
 ## 5. Development Milestones
 ${planning.milestones.map(m => `- ${m.name} (${m.duration}) - ${m.status}`).join('\n')}
 
 ## 6. Infrastructure Cost Estimates
 ${planning.costEstimate.map(cost => `- **${cost.category}**: ${cost.cost} (${cost.details})`).join('\n')}
+${activeProject.snapshot.mlPredictions.markdown??''}
+${activeProject.snapshot.career?.markdown??''}
+${activeProject.snapshot.evaluation.review?.markdown??''}
+${activeProject.snapshot.planning.feasibility?.markdown??''}
     `.trim();
   };
 
@@ -70,7 +100,7 @@ ${planning.costEstimate.map(cost => `- **${cost.category}**: ${cost.cost} (${cos
   const handleDownloadReport = async () => {
     setDownloading(true);
     try {
-      const res = await api.reports.generate(activeProject, reportFormat, activeProject.id);
+      const res = await api.reports.generate({...activeProject.snapshot, project:{title:activeProject.title}}, reportFormat, activeProject.id);
       const blob = new Blob([res.data.data.content], { type: reportFormat === 'json' ? 'application/json' : 'text/plain' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -90,6 +120,12 @@ ${planning.costEstimate.map(cost => `- **${cost.category}**: ${cost.cost} (${cos
     }
   };
 
+  if(activeProject.snapshot.workflow?.software===false) return <div className="space-y-6">
+    <div className="no-print flex gap-5 text-emerald-300">
+      <button disabled={downloading} onClick={handleDownloadReport}>Export Proposal</button>
+      <button onClick={handleCopyMarkdown}>{copied?'Copied':'Copy Markdown'}</button>
+      <button onClick={handlePrint}>Print</button>
+    </div><ForecastPanel data={activeProject.snapshot.mlPredictions} compact/><DesignReview project={activeProject} report/><CareerReport text={activeProject.snapshot.career?.markdown}/><Feasibility project={activeProject}/><Blueprint project={activeProject}/><WorkflowView project={activeProject} view="report"/></div>
   return (
     <div className="space-y-6">
       {/* Banner */}
@@ -130,9 +166,9 @@ ${planning.costEstimate.map(cost => `- **${cost.category}**: ${cost.cost} (${cos
         </div>
       </div>
 
-      {/* Printable Proposal Document Sheet */}
+      <ForecastPanel data={activeProject.snapshot.mlPredictions} compact/><DesignReview project={activeProject} report/><CareerReport text={activeProject.snapshot.career?.markdown}/><Feasibility project={activeProject}/>
       <div className="glass-panel p-8 md:p-12 rounded-3xl border border-emerald-500/30 bg-[#040805] space-y-8">
-        {/* Document Header */}
+        <Blueprint project={activeProject}/>{/* Document Header */}
         <div className="flex justify-between items-start border-b border-emerald-500/20 pb-6">
           <div>
             <div className="flex items-center gap-2 mb-2">
@@ -153,17 +189,21 @@ ${planning.costEstimate.map(cost => `- **${cost.category}**: ${cost.cost} (${cos
         <div className="space-y-3">
           <h3 className="text-sm font-bold text-emerald-400 uppercase tracking-wider">1. Executive Overview & Description</h3>
           <p className="text-xs text-slate-300 leading-relaxed font-light">{activeProject.description}</p>
+          <p className="text-sm mt-2">{activeProject.snapshot.requirement.successCriteria}</p>
+          <p className="text-xs mt-2">{activeProject.analysis.summary}</p>
         </div>
 
         {/* Section 2: Technology Stack */}
         <div className="space-y-3">
           <h3 className="text-sm font-bold text-emerald-400 uppercase tracking-wider">2. Selected Technology Stack</h3>
+          <p className="text-sm">{recommendation.whySelected}</p>
+          {activeProject.snapshot.explanation.warnings?.map(w=><p key={w} className="text-xs text-amber-200">{w}</p>)}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
             {recommendation.recommendedStack.map((item, idx) => (
               <div key={idx} className="p-3 bg-black/40 border border-emerald-500/15 rounded-xl">
                 <span className="text-[10px] font-bold text-emerald-400 uppercase block">{item.category}</span>
                 <span className="font-bold text-slate-100">{item.name}</span>
-                <p className="text-[10px] text-slate-400 line-clamp-2 mt-1">{item.reason}</p>
+                <p className="text-[10px] text-slate-400 mt-1">{item.reason}</p>
               </div>
             ))}
           </div>

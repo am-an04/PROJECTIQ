@@ -33,34 +33,11 @@ export const Register: React.FC = () => {
         navigate('/dashboard');
         return;
       }
+      setError('Invalid server response. Please try again.');
     } catch (err: any) {
-      if (err.response) {
-        const serverMsg = err.response.data?.message || err.response.data?.error || 'Registration failed. Email may already be in use.';
-        setError(serverMsg);
-        setLoading(false);
-        return;
-      }
-
-      console.warn('Backend server offline. Registering user into local secure store.', err);
-      // Save new account into registered_users array in localStorage
-      const storedUsersRaw = localStorage.getItem('registered_users');
-      const registeredUsers: Array<{ name: string; email: string; password: string }> = storedUsersRaw ? JSON.parse(storedUsersRaw) : [];
-      
-      const existingUser = registeredUsers.find(u => u.email.toLowerCase() === email.toLowerCase());
-      if (existingUser) {
-        setError('This email address is already registered. Please sign in.');
-        setLoading(false);
-        return;
-      }
-
-      registeredUsers.push({ name, email, password });
-      localStorage.setItem('registered_users', JSON.stringify(registeredUsers));
-
-      localStorage.setItem('token', 'mock_jwt_token_2026');
-      localStorage.setItem('user', JSON.stringify({ name, email, role: 'user' }));
-      window.dispatchEvent(new Event('user-profile-updated'));
+      setError(err.response?.data?.errors?.[0]?.message || err.response?.data?.message || 'Cannot reach the ProjectIQ server.');
+    } finally {
       setLoading(false);
-      navigate('/dashboard');
     }
   };
 

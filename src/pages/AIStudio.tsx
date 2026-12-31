@@ -215,7 +215,7 @@ export const AIStudio: React.FC = () => {
                     {showKeyText ? <EyeOff size={14} /> : <Eye size={14} />}
                   </button>
                 </div>
-                <p className="text-[10px] text-slate-400">Key is saved securely in your browser's local storage.</p>
+                <p className="text-[10px] text-slate-400">Keys stay in this tab until sign-out or tab closure. Only use your own key on a trusted device.</p>
               </div>
 
               <div className="space-y-1.5">

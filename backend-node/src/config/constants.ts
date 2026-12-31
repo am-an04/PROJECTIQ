@@ -23,14 +23,9 @@ export const EXPERIENCE_LEVELS = ['Beginner', 'Intermediate', 'Advanced', 'Exper
 export const COMPLEXITY_LEVELS = ['Easy', 'Intermediate', 'Hard', 'Expert'] as const;
 
 export const DEFAULT_SCORING_WEIGHTS = {
-  requirementMatch: 0.25,
-  domainMatch: 0.20,
-  compatibility: 0.15,
-  scalability: 0.15,
-  experienceFit: 0.10,
-  deploymentFit: 0.10,
-  popularity: 0.05
-};
+  requirements: 20, domain: 10, compatibility: 14, scale: 10, skills: 12,
+  budget: 10, delivery: 8, deployment: 6, preference: 10
+} as const;
 
-export const KNOWLEDGE_VERSION = 'v1.0.0';
+export const KNOWLEDGE_VERSION = 'v3.0.0';
 export const SYSTEM_MODEL_VERSION = 'v1.0.0-hybrid';

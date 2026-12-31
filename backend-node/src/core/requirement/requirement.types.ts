@@ -15,6 +15,9 @@ export interface RequirementAnalysisResult {
   technicalRequirements: string[];
   constraints: string[];
   risks: string[];
+  successCriteria?: string;
+  nonFunctionalRequirements: string[];
+  completeness: number;
   missingInformation: string[];
   confidence: number;
 }

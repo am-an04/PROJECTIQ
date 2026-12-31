@@ -37,65 +37,12 @@ export const Login: React.FC = () => {
         return;
       }
     } catch (err: any) {
-      // 2. Handle HTTP response errors from backend (e.g. 401 Unauthorized, 400 Bad Request)
-      if (err.response) {
-        const serverMsg = err.response.data?.message || err.response.data?.error || 'Invalid credentials. Please check your email and password.';
-        setError(serverMsg);
-        setLoading(false);
-        return;
-      }
-
-      // 3. Backend is offline / unreachable -> Fallback with STRICT password validation
-      console.warn('Backend server offline. Verifying credentials against local secure store.');
-
-      // Check registered users in local storage first
-      const storedUsersRaw = localStorage.getItem('registered_users');
-      const registeredUsers: Array<{ name: string; email: string; password: string }> = storedUsersRaw ? JSON.parse(storedUsersRaw) : [];
-
-      const foundUser = registeredUsers.find(u => u.email.toLowerCase() === email.toLowerCase());
-
-      if (foundUser) {
-        if (foundUser.password !== password) {
-          setError('Access Denied: Incorrect password entered.');
-          setLoading(false);
-          return;
-        }
-        // Valid local registered user
-        localStorage.setItem('token', 'mock_jwt_token_2026');
-        localStorage.setItem('user', JSON.stringify({ name: foundUser.name, email: foundUser.email, role: 'user' }));
-        window.dispatchEvent(new Event('user-profile-updated'));
-        setLoading(false);
-        navigate('/dashboard');
-        return;
-      }
-
-      // Predefined default demo accounts with strict password checking
-      const demoAccounts: Record<string, { name: string; pass: string }> = {
-        'demo@projectiq.ai': { name: 'Demo Architect', pass: 'password123' },
-        'admin@projectiq.ai': { name: 'Admin Lead', pass: 'admin123' },
-        'engineer@projectiq.ai': { name: 'Lead Engineer', pass: 'password123' }
-      };
-
-      const matchedDemo = demoAccounts[email.toLowerCase()];
-      if (matchedDemo) {
-        if (matchedDemo.pass !== password) {
-          setError('Access Denied: Incorrect password. Demo credentials require valid password.');
-          setLoading(false);
-          return;
-        }
-        localStorage.setItem('token', 'mock_jwt_token_2026');
-        localStorage.setItem('user', JSON.stringify({ name: matchedDemo.name, email, role: 'user' }));
-        window.dispatchEvent(new Event('user-profile-updated'));
-        setLoading(false);
-        navigate('/dashboard');
-        return;
-      }
-
-      // Reject unknown email/password combinations
-      setError('Invalid credentials. Email or password is incorrect.');
+      setError(err.response?.data?.errors?.[0]?.message || err.response?.data?.message || 'Cannot reach the ProjectIQ server.');
+    } finally {
       setLoading(false);
     }
   };
+
 
   return (
     <div className="bg-[#040805] min-h-screen text-slate-100 flex items-center justify-center relative overflow-hidden font-sans px-4">

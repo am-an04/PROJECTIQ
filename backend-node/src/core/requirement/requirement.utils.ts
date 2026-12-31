@@ -4,7 +4,7 @@ const DOMAIN_KEYWORD_MAP: Record<string, string[]> = {
   'FinTech': ['payment', 'crypto', 'bank', 'ledger', 'transaction', 'stripe', 'wallet', 'fraud', 'fintech', 'accounting'],
   'Healthcare': ['patient', 'ehr', 'hipaa', 'telehealth', 'doctor', 'medical', 'vital', 'clinical', 'hospital'],
   'Cybersecurity': ['vulnerability', 'scan', 'security', 'threat', 'auth', 'audit', 'encryption', 'sandbox', 'pentest'],
-  'E-Commerce': ['cart', 'checkout', 'product', 'inventory', 'store', 'shop', 'order', 'discount', 'payment'],
+  'E-Commerce': ['food delivery', 'courier', 'cart', 'checkout', 'product', 'inventory', 'store', 'shop', 'order', 'discount', 'payment'],
   'Artificial Intelligence': ['ai', 'llm', 'rag', 'agent', 'prompt', 'vector', 'model', 'embeddings', 'nlp', 'gpt'],
   'Machine Learning': ['ml', 'pipeline', 'scikit', 'prediction', 'classifier', 'regression', 'xgboost', 'model', 'dataset'],
   'Web Development': ['web', 'website', 'portal', 'dashboard', 'frontend', 'ui', 'react', 'api', 'backend', 'saas'],
@@ -19,28 +19,30 @@ const DOMAIN_KEYWORD_MAP: Record<string, string[]> = {
 
 export const classifyDomains = (text: string, declaredDomain?: string): DomainConfidence[] => {
   const textLower = text.toLowerCase();
+  const declared = declaredDomain?.trim();
+  const manual = declared && declared.toLowerCase() !== 'auto' ? declared : undefined;
   const domainScores: Record<string, number> = {};
 
   Object.entries(DOMAIN_KEYWORD_MAP).forEach(([domain, keywords]) => {
     let matches = 0;
     keywords.forEach(kw => {
-      if (textLower.includes(kw)) {
+      if (new RegExp('\\b' + kw + 's?\\b').test(textLower)) {
         matches++;
       }
     });
-
-    if (declaredDomain && declaredDomain.toLowerCase().includes(domain.toLowerCase())) {
-      matches += 3;
-    }
 
     if (matches > 0) {
       domainScores[domain] = matches;
     }
   });
 
+  if (manual) {
+    const label = Object.keys(DOMAIN_KEYWORD_MAP).find(d=>d.toLowerCase()===manual.toLowerCase()) || manual;
+    return [{domain:label,confidence:1}];
+  }
   if (Object.keys(domainScores).length === 0) {
-    const fallback = declaredDomain || 'Web Development';
-    return [{ domain: fallback, confidence: 0.8 }];
+    const fallback = 'General';
+    return [{ domain: fallback, confidence: 0 }];
   }
 
   const maxScore = Math.max(...Object.values(domainScores));
@@ -64,7 +66,7 @@ export const calculateComplexityLevel = (
 
   const complexTerms = ['realtime', 'streaming', 'microservices', 'distributed', 'high throughput', 'ai', 'ml', 'encryption', 'blockchain', 'compliance'];
   keywords.forEach(kw => {
-    if (complexTerms.some(term => kw.includes(term))) {
+    if (complexTerms.some(term => kw === term)) {
       score += 8;
     }
   });

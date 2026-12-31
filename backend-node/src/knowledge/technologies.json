@@ -4,13 +4,44 @@
     "name": "React.js",
     "category": "Frontend",
     "description": "Component-based declarative UI library for modern web applications.",
-    "tags": ["frontend", "javascript", "typescript", "spa", "ui"],
-    "bestUseCases": ["Dynamic single-page apps", "Complex dashboard UIs", "Scalable web applications"],
-    "supportedProjectTypes": ["Technical"],
-    "strengths": ["Huge ecosystem", "Virtual DOM performance", "Strong community support"],
-    "weaknesses": ["Requires additional routing/state libraries", "Rapid API churn"],
-    "alternatives": ["vue", "angular", "svelte"],
-    "compatibility": ["node", "express", "fastapi", "django", "spring-boot", "mongodb", "postgresql"],
+    "tags": [
+      "frontend",
+      "javascript",
+      "typescript",
+      "spa",
+      "ui"
+    ],
+    "bestUseCases": [
+      "Dynamic single-page apps",
+      "Complex dashboard UIs",
+      "Scalable web applications"
+    ],
+    "supportedProjectTypes": [
+      "Technical"
+    ],
+    "strengths": [
+      "Huge ecosystem",
+      "Virtual DOM performance",
+      "Strong community support"
+    ],
+    "weaknesses": [
+      "Requires additional routing/state libraries",
+      "Rapid API churn"
+    ],
+    "alternatives": [
+      "vue",
+      "angular",
+      "svelte"
+    ],
+    "compatibility": [
+      "node",
+      "express",
+      "fastapi",
+      "django",
+      "spring-boot",
+      "mongodb",
+      "postgresql"
+    ],
     "learningCurve": "Moderate",
     "scalability": "High",
     "popularity": 96,
@@ -23,13 +54,42 @@
     "name": "Next.js",
     "category": "Frontend",
     "description": "Full-stack React framework with SSR, SSG, and built-in API routes.",
-    "tags": ["frontend", "react", "fullstack", "ssr", "seo"],
-    "bestUseCases": ["SEO-critical web applications", "E-Commerce storefronts", "Production SaaS"],
-    "supportedProjectTypes": ["Technical"],
-    "strengths": ["Server-side rendering", "Automatic code splitting", "Built-in routing & optimization"],
-    "weaknesses": ["Vercel lock-in features", "Complex caching model"],
-    "alternatives": ["react", "vue", "nuxt"],
-    "compatibility": ["node", "express", "fastapi", "postgresql", "mongodb"],
+    "tags": [
+      "frontend",
+      "react",
+      "fullstack",
+      "ssr",
+      "seo"
+    ],
+    "bestUseCases": [
+      "SEO-critical web applications",
+      "E-Commerce storefronts",
+      "Production SaaS"
+    ],
+    "supportedProjectTypes": [
+      "Technical"
+    ],
+    "strengths": [
+      "Server-side rendering",
+      "Automatic code splitting",
+      "Built-in routing & optimization"
+    ],
+    "weaknesses": [
+      "Vercel lock-in features",
+      "Complex caching model"
+    ],
+    "alternatives": [
+      "react",
+      "vue",
+      "nuxt"
+    ],
+    "compatibility": [
+      "node",
+      "express",
+      "fastapi",
+      "postgresql",
+      "mongodb"
+    ],
     "learningCurve": "Moderate",
     "scalability": "High",
     "popularity": 92,
@@ -42,13 +102,40 @@
     "name": "Vue.js",
     "category": "Frontend",
     "description": "Progressive JavaScript framework for building user interfaces.",
-    "tags": ["frontend", "javascript", "spa", "reactive"],
-    "bestUseCases": ["Rapid prototyping", "Medium scale applications", "Incremental integration"],
-    "supportedProjectTypes": ["Technical"],
-    "strengths": ["Gentle learning curve", "Clear single-file components", "Official state/router tooling"],
-    "weaknesses": ["Smaller enterprise plugin market than React"],
-    "alternatives": ["react", "angular", "svelte"],
-    "compatibility": ["node", "express", "fastapi", "django", "postgresql"],
+    "tags": [
+      "frontend",
+      "javascript",
+      "spa",
+      "reactive"
+    ],
+    "bestUseCases": [
+      "Rapid prototyping",
+      "Medium scale applications",
+      "Incremental integration"
+    ],
+    "supportedProjectTypes": [
+      "Technical"
+    ],
+    "strengths": [
+      "Gentle learning curve",
+      "Clear single-file components",
+      "Official state/router tooling"
+    ],
+    "weaknesses": [
+      "Smaller enterprise plugin market than React"
+    ],
+    "alternatives": [
+      "react",
+      "angular",
+      "svelte"
+    ],
+    "compatibility": [
+      "node",
+      "express",
+      "fastapi",
+      "django",
+      "postgresql"
+    ],
     "learningCurve": "Easy",
     "scalability": "High",
     "popularity": 85,
@@ -61,13 +148,37 @@
     "name": "Angular",
     "category": "Frontend",
     "description": "Opinionated, battery-included TypeScript framework for enterprise web apps.",
-    "tags": ["frontend", "typescript", "enterprise", "mvc"],
-    "bestUseCases": ["Large enterprise portals", "Strictly-typed mission-critical frontends"],
-    "supportedProjectTypes": ["Technical"],
-    "strengths": ["Comprehensive built-in suite (Forms, HTTP, Router)", "Strict TypeScript architecture"],
-    "weaknesses": ["Steep learning curve", "Heavy boilerplate"],
-    "alternatives": ["react", "vue"],
-    "compatibility": ["spring-boot", "node", "dotnet", "postgresql"],
+    "tags": [
+      "frontend",
+      "typescript",
+      "enterprise",
+      "mvc"
+    ],
+    "bestUseCases": [
+      "Large enterprise portals",
+      "Strictly-typed mission-critical frontends"
+    ],
+    "supportedProjectTypes": [
+      "Technical"
+    ],
+    "strengths": [
+      "Comprehensive built-in suite (Forms, HTTP, Router)",
+      "Strict TypeScript architecture"
+    ],
+    "weaknesses": [
+      "Steep learning curve",
+      "Heavy boilerplate"
+    ],
+    "alternatives": [
+      "react",
+      "vue"
+    ],
+    "compatibility": [
+      "spring-boot",
+      "node",
+      "dotnet",
+      "postgresql"
+    ],
     "learningCurve": "Steep",
     "scalability": "Very High",
     "popularity": 78,
@@ -80,13 +191,45 @@
     "name": "Node.js & Express.js",
     "category": "Backend",
     "description": "Asynchronous event-driven JavaScript runtime and minimalistic web framework.",
-    "tags": ["backend", "javascript", "typescript", "rest", "api", "microservices"],
-    "bestUseCases": ["Real-time APIs", "I/O intensive services", "JSON REST microservices"],
-    "supportedProjectTypes": ["Technical"],
-    "strengths": ["Non-blocking asynchronous I/O", "Massive npm ecosystem", "Unified JS/TS stack"],
-    "weaknesses": ["Single-threaded CPU bottlenecks for heavy computations"],
-    "alternatives": ["fastapi", "nestjs", "spring-boot", "go"],
-    "compatibility": ["react", "nextjs", "vue", "mongodb", "postgresql", "redis", "docker"],
+    "tags": [
+      "backend",
+      "javascript",
+      "typescript",
+      "rest",
+      "api",
+      "microservices"
+    ],
+    "bestUseCases": [
+      "Real-time APIs",
+      "I/O intensive services",
+      "JSON REST microservices"
+    ],
+    "supportedProjectTypes": [
+      "Technical"
+    ],
+    "strengths": [
+      "Non-blocking asynchronous I/O",
+      "Massive npm ecosystem",
+      "Unified JS/TS stack"
+    ],
+    "weaknesses": [
+      "Single-threaded CPU bottlenecks for heavy computations"
+    ],
+    "alternatives": [
+      "fastapi",
+      "nestjs",
+      "spring-boot",
+      "go"
+    ],
+    "compatibility": [
+      "react",
+      "nextjs",
+      "vue",
+      "mongodb",
+      "postgresql",
+      "redis",
+      "docker"
+    ],
     "learningCurve": "Easy",
     "scalability": "High",
     "popularity": 95,
@@ -99,13 +242,46 @@
     "name": "FastAPI",
     "category": "Backend",
     "description": "High-performance Python web framework built on OpenAPI standards and Pydantic.",
-    "tags": ["backend", "python", "ai", "ml", "rest", "async"],
-    "bestUseCases": ["AI & Machine Learning microservices", "Data processing APIs", "Async Python backends"],
-    "supportedProjectTypes": ["Technical", "Research"],
-    "strengths": ["Automated Swagger documentation", "Built-in Pydantic validation", "Fast async execution"],
-    "weaknesses": ["Python GIL limitations for multi-threaded CPU bound tasks"],
-    "alternatives": ["django", "node", "flask", "nestjs"],
-    "compatibility": ["react", "nextjs", "vue", "postgresql", "mongodb", "redis", "docker"],
+    "tags": [
+      "backend",
+      "python",
+      "ai",
+      "ml",
+      "rest",
+      "async"
+    ],
+    "bestUseCases": [
+      "AI & Machine Learning microservices",
+      "Data processing APIs",
+      "Async Python backends"
+    ],
+    "supportedProjectTypes": [
+      "Technical",
+      "Research"
+    ],
+    "strengths": [
+      "Automated Swagger documentation",
+      "Built-in Pydantic validation",
+      "Fast async execution"
+    ],
+    "weaknesses": [
+      "Python GIL limitations for multi-threaded CPU bound tasks"
+    ],
+    "alternatives": [
+      "django",
+      "node",
+      "flask",
+      "nestjs"
+    ],
+    "compatibility": [
+      "react",
+      "nextjs",
+      "vue",
+      "postgresql",
+      "mongodb",
+      "redis",
+      "docker"
+    ],
     "learningCurve": "Easy",
     "scalability": "High",
     "popularity": 90,
@@ -118,13 +294,42 @@
     "name": "NestJS",
     "category": "Backend",
     "description": "Progressive Node.js framework using TypeScript and Angular-inspired modular architecture.",
-    "tags": ["backend", "typescript", "enterprise", "microservices", "modular"],
-    "bestUseCases": ["Enterprise Node.js backends", "Large-scale team projects", "Domain-driven design"],
-    "supportedProjectTypes": ["Technical"],
-    "strengths": ["Out-of-the-box modular architecture", "First-class TypeScript support", "Built-in DI container"],
-    "weaknesses": ["Higher abstractions and setup complexity than Express"],
-    "alternatives": ["node", "spring-boot", "fastapi"],
-    "compatibility": ["react", "nextjs", "angular", "postgresql", "mongodb", "redis"],
+    "tags": [
+      "backend",
+      "typescript",
+      "enterprise",
+      "microservices",
+      "modular"
+    ],
+    "bestUseCases": [
+      "Enterprise Node.js backends",
+      "Large-scale team projects",
+      "Domain-driven design"
+    ],
+    "supportedProjectTypes": [
+      "Technical"
+    ],
+    "strengths": [
+      "Out-of-the-box modular architecture",
+      "First-class TypeScript support",
+      "Built-in DI container"
+    ],
+    "weaknesses": [
+      "Higher abstractions and setup complexity than Express"
+    ],
+    "alternatives": [
+      "node",
+      "spring-boot",
+      "fastapi"
+    ],
+    "compatibility": [
+      "react",
+      "nextjs",
+      "angular",
+      "postgresql",
+      "mongodb",
+      "redis"
+    ],
     "learningCurve": "Moderate",
     "scalability": "Very High",
     "popularity": 86,
@@ -137,13 +342,42 @@
     "name": "Spring Boot",
     "category": "Backend",
     "description": "Production-grade Java framework for building robust enterprise applications.",
-    "tags": ["backend", "java", "enterprise", "microservices", "banking"],
-    "bestUseCases": ["FinTech & banking backends", "High-concurrency enterprise applications"],
-    "supportedProjectTypes": ["Technical"],
-    "strengths": ["Extremely mature ecosystem", "Rock-solid concurrency & security", "Heavy enterprise adoption"],
-    "weaknesses": ["High memory overhead", "Verbose Java configuration"],
-    "alternatives": ["nestjs", "go", "dotnet"],
-    "compatibility": ["angular", "react", "postgresql", "oracle", "kafka", "docker"],
+    "tags": [
+      "backend",
+      "java",
+      "enterprise",
+      "microservices",
+      "banking"
+    ],
+    "bestUseCases": [
+      "FinTech & banking backends",
+      "High-concurrency enterprise applications"
+    ],
+    "supportedProjectTypes": [
+      "Technical"
+    ],
+    "strengths": [
+      "Extremely mature ecosystem",
+      "Rock-solid concurrency & security",
+      "Heavy enterprise adoption"
+    ],
+    "weaknesses": [
+      "High memory overhead",
+      "Verbose Java configuration"
+    ],
+    "alternatives": [
+      "nestjs",
+      "go",
+      "dotnet"
+    ],
+    "compatibility": [
+      "angular",
+      "react",
+      "postgresql",
+      "oracle",
+      "kafka",
+      "docker"
+    ],
     "learningCurve": "Steep",
     "scalability": "Very High",
     "popularity": 88,
@@ -156,13 +390,40 @@
     "name": "MongoDB",
     "category": "Database",
     "description": "Document-oriented NoSQL database for flexible schema and high horizontal scalability.",
-    "tags": ["database", "nosql", "json", "document", "scale"],
-    "bestUseCases": ["Unstructured or evolving data", "Content management", "Real-time analytics"],
-    "supportedProjectTypes": ["Technical"],
-    "strengths": ["Flexible JSON schema", "Easy sharding & replication", "Fast write throughput"],
-    "weaknesses": ["Lacks multi-table ACID transactions out of the box without careful modeling"],
-    "alternatives": ["postgresql", "dynamodb"],
-    "compatibility": ["node", "nestjs", "fastapi", "express", "react"],
+    "tags": [
+      "database",
+      "nosql",
+      "json",
+      "document",
+      "scale"
+    ],
+    "bestUseCases": [
+      "Unstructured or evolving data",
+      "Content management",
+      "Real-time analytics"
+    ],
+    "supportedProjectTypes": [
+      "Technical"
+    ],
+    "strengths": [
+      "Flexible JSON schema",
+      "Easy sharding & replication",
+      "Fast write throughput"
+    ],
+    "weaknesses": [
+      "Lacks multi-table ACID transactions out of the box without careful modeling"
+    ],
+    "alternatives": [
+      "postgresql",
+      "dynamodb"
+    ],
+    "compatibility": [
+      "node",
+      "nestjs",
+      "fastapi",
+      "express",
+      "react"
+    ],
     "learningCurve": "Easy",
     "scalability": "Very High",
     "popularity": 92,
@@ -175,13 +436,43 @@
     "name": "PostgreSQL",
     "category": "Database",
     "description": "Advanced open-source relational database supporting ACID transactions and JSONB queries.",
-    "tags": ["database", "sql", "relational", "acid", "jsonb", "gis"],
-    "bestUseCases": ["Financial transactions", "Complex relational schemas", "Data integrity priority"],
-    "supportedProjectTypes": ["Technical", "Research"],
-    "strengths": ["Strict ACID compliance", "Rich JSONB & vector extensions", "Exceptional data integrity"],
-    "weaknesses": ["Manual horizontal scaling configuration"],
-    "alternatives": ["mongodb", "mysql"],
-    "compatibility": ["node", "fastapi", "nestjs", "spring-boot", "react", "nextjs"],
+    "tags": [
+      "database",
+      "sql",
+      "relational",
+      "acid",
+      "jsonb",
+      "gis"
+    ],
+    "bestUseCases": [
+      "Financial transactions",
+      "Complex relational schemas",
+      "Data integrity priority"
+    ],
+    "supportedProjectTypes": [
+      "Technical",
+      "Research"
+    ],
+    "strengths": [
+      "Strict ACID compliance",
+      "Rich JSONB & vector extensions",
+      "Exceptional data integrity"
+    ],
+    "weaknesses": [
+      "Manual horizontal scaling configuration"
+    ],
+    "alternatives": [
+      "mongodb",
+      "mysql"
+    ],
+    "compatibility": [
+      "node",
+      "fastapi",
+      "nestjs",
+      "spring-boot",
+      "react",
+      "nextjs"
+    ],
     "learningCurve": "Moderate",
     "scalability": "High",
     "popularity": 95,
@@ -194,13 +485,40 @@
     "name": "Redis",
     "category": "Database",
     "description": "In-memory data structure store used as database, cache, streaming engine, and message broker.",
-    "tags": ["database", "cache", "in-memory", "pubsub", "session"],
-    "bestUseCases": ["Session caching", "API response caching", "Leaderboards", "Rate limiting"],
-    "supportedProjectTypes": ["Technical"],
-    "strengths": ["Sub-millisecond latency", "Rich data structures (hashes, sets, pub-sub)"],
-    "weaknesses": ["Data must fit in RAM"],
-    "alternatives": ["memcached"],
-    "compatibility": ["node", "fastapi", "nestjs", "spring-boot", "postgresql", "mongodb"],
+    "tags": [
+      "database",
+      "cache",
+      "in-memory",
+      "pubsub",
+      "session"
+    ],
+    "bestUseCases": [
+      "Session caching",
+      "API response caching",
+      "Leaderboards",
+      "Rate limiting"
+    ],
+    "supportedProjectTypes": [
+      "Technical"
+    ],
+    "strengths": [
+      "Sub-millisecond latency",
+      "Rich data structures (hashes, sets, pub-sub)"
+    ],
+    "weaknesses": [
+      "Data must fit in RAM"
+    ],
+    "alternatives": [
+      "memcached"
+    ],
+    "compatibility": [
+      "node",
+      "fastapi",
+      "nestjs",
+      "spring-boot",
+      "postgresql",
+      "mongodb"
+    ],
     "learningCurve": "Easy",
     "scalability": "Very High",
     "popularity": 94,
@@ -213,13 +531,40 @@
     "name": "Docker & Containerization",
     "category": "DevOps",
     "description": "OS-level virtualization platform for packaging software into isolated containers.",
-    "tags": ["devops", "containers", "deployment", "ci-cd"],
-    "bestUseCases": ["Consistent environment deployment", "Microservices isolation", "Local dev setup"],
-    "supportedProjectTypes": ["Technical", "Research"],
-    "strengths": ["Eliminates 'works on my machine' bugs", "Fast deployment cycles"],
-    "weaknesses": ["Container storage management overhead"],
-    "alternatives": ["podman"],
-    "compatibility": ["node", "fastapi", "nestjs", "spring-boot", "mongodb", "postgresql", "redis"],
+    "tags": [
+      "devops",
+      "containers",
+      "deployment",
+      "ci-cd"
+    ],
+    "bestUseCases": [
+      "Consistent environment deployment",
+      "Microservices isolation",
+      "Local dev setup"
+    ],
+    "supportedProjectTypes": [
+      "Technical",
+      "Research"
+    ],
+    "strengths": [
+      "Eliminates 'works on my machine' bugs",
+      "Fast deployment cycles"
+    ],
+    "weaknesses": [
+      "Container storage management overhead"
+    ],
+    "alternatives": [
+      "podman"
+    ],
+    "compatibility": [
+      "node",
+      "fastapi",
+      "nestjs",
+      "spring-boot",
+      "mongodb",
+      "postgresql",
+      "redis"
+    ],
     "learningCurve": "Moderate",
     "scalability": "Very High",
     "popularity": 96,
@@ -232,12 +577,34 @@
     "name": "Agile Scrum Methodology",
     "category": "Methodology",
     "description": "Iterative project management framework prioritizing sprint cycles, daily standups, and incremental delivery.",
-    "tags": ["methodology", "management", "non-technical", "agile"],
-    "bestUseCases": ["Cross-functional team execution", "Evolving requirements", "Operational delivery"],
-    "supportedProjectTypes": ["Non-Technical", "Technical"],
-    "strengths": ["High transparency", "Adaptive to changing goals", "Regular feedback loops"],
-    "weaknesses": ["Requires continuous commitment and disciplined meetings"],
-    "alternatives": ["kanban", "waterfall", "design-thinking"],
+    "tags": [
+      "methodology",
+      "management",
+      "non-technical",
+      "agile"
+    ],
+    "bestUseCases": [
+      "Cross-functional team execution",
+      "Evolving requirements",
+      "Operational delivery"
+    ],
+    "supportedProjectTypes": [
+      "Non-Technical",
+      "Technical"
+    ],
+    "strengths": [
+      "High transparency",
+      "Adaptive to changing goals",
+      "Regular feedback loops"
+    ],
+    "weaknesses": [
+      "Requires continuous commitment and disciplined meetings"
+    ],
+    "alternatives": [
+      "kanban",
+      "waterfall",
+      "design-thinking"
+    ],
     "compatibility": [],
     "learningCurve": "Easy",
     "scalability": "High",
@@ -251,12 +618,32 @@
     "name": "Design Thinking Framework",
     "category": "Methodology",
     "description": "Human-centered problem-solving process focusing on empathize, define, ideate, prototype, and test.",
-    "tags": ["methodology", "design", "ux", "non-technical", "research"],
-    "bestUseCases": ["Product discovery", "User research & validation", "Innovative concept design"],
-    "supportedProjectTypes": ["Non-Technical", "Research"],
-    "strengths": ["Uncovers real user needs", "Fosters team creativity"],
-    "weaknesses": ["Can delay technical execution if over-extended"],
-    "alternatives": ["agile-scrum"],
+    "tags": [
+      "methodology",
+      "design",
+      "ux",
+      "non-technical",
+      "research"
+    ],
+    "bestUseCases": [
+      "Product discovery",
+      "User research & validation",
+      "Innovative concept design"
+    ],
+    "supportedProjectTypes": [
+      "Non-Technical",
+      "Research"
+    ],
+    "strengths": [
+      "Uncovers real user needs",
+      "Fosters team creativity"
+    ],
+    "weaknesses": [
+      "Can delay technical execution if over-extended"
+    ],
+    "alternatives": [
+      "agile-scrum"
+    ],
     "compatibility": [],
     "learningCurve": "Easy",
     "scalability": "Moderate",
@@ -264,5 +651,324 @@
     "enterpriseReady": true,
     "openSource": true,
     "license": "Public Domain"
+  },
+  {
+    "id": "react-native",
+    "name": "React Native",
+    "category": "Frontend",
+    "tags": [
+      "mobile",
+      "react",
+      "javascript",
+      "typescript",
+      "android",
+      "ios"
+    ],
+    "description": "Cross-platform mobile applications",
+    "bestUseCases": [
+      "Cross-platform mobile applications"
+    ],
+    "strengths": [
+      "Reuses React and TypeScript skills"
+    ],
+    "weaknesses": [
+      "Native modules may require platform-specific work"
+    ],
+    "alternatives": [],
+    "compatibility": [
+      "node",
+      "fastapi",
+      "nestjs",
+      "spring-boot"
+    ],
+    "learningCurve": "Moderate",
+    "scalability": "High",
+    "supportedProjectTypes": [
+      "Technical"
+    ],
+    "popularity": 0,
+    "enterpriseReady": false,
+    "openSource": true,
+    "license": "MIT"
+  },
+  {
+    "id": "flutter",
+    "name": "Flutter",
+    "category": "Frontend",
+    "tags": [
+      "mobile",
+      "dart",
+      "android",
+      "ios",
+      "widgets"
+    ],
+    "description": "Cross-platform mobile applications",
+    "bestUseCases": [
+      "Cross-platform mobile applications"
+    ],
+    "strengths": [
+      "Shared widget system for Android and iOS"
+    ],
+    "weaknesses": [
+      "Requires Dart and device-specific testing"
+    ],
+    "alternatives": [],
+    "compatibility": [
+      "node",
+      "fastapi",
+      "nestjs",
+      "spring-boot"
+    ],
+    "learningCurve": "Moderate",
+    "scalability": "High",
+    "supportedProjectTypes": [
+      "Technical"
+    ],
+    "popularity": 0,
+    "enterpriseReady": false,
+    "openSource": true,
+    "license": "BSD-3-Clause"
+  },
+  {
+    "id": "sqlite",
+    "name": "SQLite",
+    "category": "Database",
+    "tags": [
+      "sqlite",
+      "local",
+      "embedded",
+      "offline",
+      "sql",
+      "relational",
+      "prototype"
+    ],
+    "description": "Local storage and small prototypes",
+    "bestUseCases": [
+      "Local storage and small prototypes"
+    ],
+    "strengths": [
+      "Runs in process without a separate database service"
+    ],
+    "weaknesses": [
+      "Concurrent writes are serialized"
+    ],
+    "alternatives": [],
+    "compatibility": [
+      "node",
+      "fastapi",
+      "nestjs"
+    ],
+    "learningCurve": "Easy",
+    "scalability": "Low",
+    "supportedProjectTypes": [
+      "Technical",
+      "Research"
+    ],
+    "popularity": 0,
+    "enterpriseReady": false,
+    "openSource": true,
+    "license": "Public domain"
+  },
+  {
+    "id": "kanban",
+    "name": "Kanban",
+    "category": "Methodology",
+    "tags": [
+      "kanban",
+      "workflow",
+      "operations",
+      "queue",
+      "tasks",
+      "continuous"
+    ],
+    "description": "Continuous operational workflows",
+    "bestUseCases": [
+      "Continuous operational workflows"
+    ],
+    "strengths": [
+      "Visualizes work in progress"
+    ],
+    "weaknesses": [
+      "Requires regular queue maintenance"
+    ],
+    "alternatives": [],
+    "compatibility": [],
+    "learningCurve": "Easy",
+    "scalability": "Moderate",
+    "supportedProjectTypes": [
+      "Non-Technical"
+    ],
+    "popularity": 0,
+    "enterpriseReady": false,
+    "openSource": true,
+    "license": "Method"
+  },
+  {
+    "id": "jupyter",
+    "name": "JupyterLab",
+    "category": "AI/ML",
+    "tags": [
+      "python",
+      "notebook",
+      "research",
+      "statistics",
+      "data",
+      "experiment",
+      "analysis"
+    ],
+    "description": "Exploratory analysis and reproducible studies",
+    "bestUseCases": [
+      "Exploratory analysis and reproducible studies"
+    ],
+    "strengths": [
+      "Pairs code with observations and charts"
+    ],
+    "weaknesses": [
+      "Execution order can hide dependencies"
+    ],
+    "alternatives": [],
+    "compatibility": [
+      "sqlite",
+      "postgresql"
+    ],
+    "learningCurve": "Easy",
+    "scalability": "Moderate",
+    "supportedProjectTypes": [
+      "Research"
+    ],
+    "popularity": 0,
+    "enterpriseReady": false,
+    "openSource": true,
+    "license": "BSD-3-Clause"
+  },
+  {
+    "id": "scikit-learn",
+    "name": "scikit-learn",
+    "category": "AI/ML",
+    "tags": [
+      "python",
+      "modeling",
+      "preprocessing"
+    ],
+    "description": "Baseline models and pipelines",
+    "bestUseCases": [
+      "Baseline models and pipelines"
+    ],
+    "strengths": [
+      "Combines preprocessing and model selection"
+    ],
+    "weaknesses": [
+      "Distributed training needs additional tooling"
+    ],
+    "alternatives": [],
+    "compatibility": [
+      "fastapi",
+      "docker"
+    ],
+    "learningCurve": "Moderate",
+    "scalability": "High",
+    "supportedProjectTypes": [
+      "Technical"
+    ],
+    "popularity": 0,
+    "enterpriseReady": false,
+    "openSource": true,
+    "license": "BSD-3-Clause"
+  },
+  {
+    "id": "xgboost",
+    "name": "XGBoost",
+    "category": "AI/ML",
+    "tags": [
+      "python",
+      "trees",
+      "tabular"
+    ],
+    "description": "Boosted trees on structured datasets",
+    "bestUseCases": [
+      "Boosted trees on structured datasets"
+    ],
+    "strengths": [
+      "Handles nonlinear interactions"
+    ],
+    "weaknesses": [
+      "Needs careful validation and tuning"
+    ],
+    "alternatives": [],
+    "compatibility": [
+      "fastapi",
+      "docker"
+    ],
+    "learningCurve": "Moderate",
+    "scalability": "High",
+    "supportedProjectTypes": [
+      "Technical"
+    ],
+    "popularity": 0,
+    "enterpriseReady": false,
+    "openSource": true,
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "thematic-analysis",
+    "name": "Thematic analysis",
+    "category": "Methodology",
+    "tags": [
+      "interview",
+      "qualitative",
+      "themes"
+    ],
+    "description": "Qualitative research",
+    "bestUseCases": [
+      "Qualitative research"
+    ],
+    "strengths": [
+      "Surfaces recurring themes across responses"
+    ],
+    "weaknesses": [
+      "Requires transparent coding and interpretation"
+    ],
+    "alternatives": [],
+    "compatibility": [],
+    "learningCurve": "Moderate",
+    "scalability": "Moderate",
+    "supportedProjectTypes": [
+      "Research"
+    ],
+    "popularity": 0,
+    "enterpriseReady": false,
+    "openSource": true,
+    "license": "Method"
+  },
+  {
+    "id": "content-analysis",
+    "name": "Content analysis",
+    "category": "Methodology",
+    "tags": [
+      "coding",
+      "categories",
+      "frequency"
+    ],
+    "description": "Structured document review",
+    "bestUseCases": [
+      "Structured document review"
+    ],
+    "strengths": [
+      "Supports consistent category counts"
+    ],
+    "weaknesses": [
+      "Counts can miss context"
+    ],
+    "alternatives": [],
+    "compatibility": [],
+    "learningCurve": "Moderate",
+    "scalability": "Moderate",
+    "supportedProjectTypes": [
+      "Research"
+    ],
+    "popularity": 0,
+    "enterpriseReady": false,
+    "openSource": true,
+    "license": "Method"
   }
 ]

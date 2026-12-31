@@ -14,7 +14,7 @@ export const getRecommendationsHandler = async (req: Request, res: Response, nex
 export const compareTechnologiesHandler = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { technologies } = req.body;
-    const result = recommendationService.compareTechnologies(technologies || []);
+    const result = recommendationService.compareTechnologies(technologies || [], req.body.project);
     return sendSuccess(res, result, 'Technology comparison completed');
   } catch (error) {
     next(error);
